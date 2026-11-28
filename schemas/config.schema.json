@@ -53,6 +53,9 @@
         },
         "harness_version": {
           "const": "0.14.0"
+        },
+        "observation_contract": {
+          "enum": ["memory-worker-v3", "remote-worker-v2"]
         }
       },
       "required": ["transport", "chelm_version", "harness_version"],
@@ -92,6 +95,23 @@
           },
           "then": {
             "required": ["url", "token_env"]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observation_contract": {
+                "const": "remote-worker-v2"
+              }
+            },
+            "required": ["observation_contract"]
+          },
+          "then": {
+            "properties": {
+              "transport": {
+                "const": "http"
+              }
+            }
           }
         }
       ]

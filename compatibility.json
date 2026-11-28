@@ -19,7 +19,9 @@
     "docs/COGNITIVE_TASKS.md": "3d1708337af0cf74290764591efc97e6542df7d2c44336f8f8b81dc3ca1c5918",
     "integration/COGNITIVE_TASK.sudo.md": "a42a8cbfcedbcf451c49493d474bab8274ea98fe40b9d5fb33b1eb9adf9e1245",
     "schemas/cognitive-result.schema.json": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
-    "schemas/cognitive-learning.schema.json": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079"
+    "schemas/cognitive-learning.schema.json": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
+    "AGENTS.md": "5e6b49a746479d34d3ca297db0d233159b935033c2e6785d9ac8939ecbf52363",
+    "docs/PROCESSING.md": "cd76ad41d9022a6dbb4924af6a969abd70fa96ffa81295aafd52fbdf5724d510"
   },
   "tool_schemas": {
     "memory": "0ddcf6a33e3fd37e8dd8e941b42a9859b436fe56da3807533d7342ef5318a31e",
@@ -27,9 +29,9 @@
     "routing": "26d4d67a71352669e4b219fa4671d49953d697d451972d53e7c729babe93eb98"
   },
   "latest_harness": {
-    "version": "0.15.0",
+    "version": "0.16.0",
     "status": "blocked",
-    "reason": "Not approved by published Chelm 1.4.0"
+    "reason": "Not approved by published Chelm 1.4.1; Shem remains tested against its pinned 1.4.0 / 0.14.0 pair"
   },
   "release_gates": {
     "deterministic": false,
@@ -113,5 +115,22 @@
     "designation": "base",
     "shem": "candidate",
     "promotion_issue": 16
+  },
+  "latest_chelm": {
+    "version": "1.4.1",
+    "status": "unqualified",
+    "checked_at": "2026-11-28",
+    "reason": "This continuation retains the existing tested pair; latest host approval catalog ends at Harness 0.15.0"
+  },
+  "observation_bindings": {
+    "default": "memory-worker-v3",
+    "config_2": {
+      "contract": "remote-worker-v2",
+      "transports": [
+        "http"
+      ],
+      "selection": "explicit",
+      "local_file_worker_v1": false
+    }
   }
 }

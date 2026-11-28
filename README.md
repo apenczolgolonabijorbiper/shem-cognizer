@@ -24,7 +24,9 @@ need no owner filesystem, Git, Python or installed Harness. Local owner operatio
 retain those upstream requirements. Keep configuration, credentials and state private.
 
 The implemented pair is pinned to published **Chelm 1.4.0 + Harness 0.14.0**.
-Latest published Harness **0.15.0** is not approved by that host release. Unknown
+Latest checked releases are **Chelm 1.4.1 + Harness 0.16.0**. That host catalog
+approves Harness through 0.15.0; the latest pair remains blocked. Shem has not
+qualified the new host. Unknown
 pairs fail closed; no upstream version check is bypassed. Native remote preflight
 requires a provisioned Chelm routing identity to inspect its exact Harness digest.
 
@@ -32,9 +34,10 @@ This is **not a qualified release**. Deterministic tests use synthetic API/proce
 fixtures and actual published host receipts; they do not qualify a real model or
 agent. Real-inference acceptance, separate semantic/base comparison, the latest-pair
 gate and the remaining implementation/acceptance matrix still block completion of
-[#1](https://github.com/apenczolgolonabijorbiper/shem-cognizer/issues/1). Config-2
-observation workers, optional external MCP tools and local-session checkpointing
-are not implemented. No consumer runtime is upgraded or reset.
+[#1](https://github.com/apenczolgolonabijorbiper/shem-cognizer/issues/1). Config-2 observations now have an explicitly selected HTTP output-slot adapter,
+including integration review and lost-response recovery. Optional external MCP
+tools, direct local config-2 file workers and local-session checkpointing remain
+unimplemented. No consumer runtime is upgraded or reset.
 
 - [Implementation and acceptance status](docs/IMPLEMENTATION_STATUS.md)
 - [Architecture and contracts](docs/ARCHITECTURE.md)

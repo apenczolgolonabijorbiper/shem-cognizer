@@ -1,0 +1,104 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "work_id": "e6d5b62c-b710-443e-8a7c-c623ae1cef30",
+  "attempt": 2,
+  "kind": "integration",
+  "phase": "committed",
+  "rounds": 6,
+  "tool_calls": 45,
+  "submission": {
+    "work_id": "e6d5b62c-b710-443e-8a7c-c623ae1cef30",
+    "attempt": 2,
+    "outputs": [
+      {
+        "slot_id": "13a36b98-f0a3-4095-ace2-fc59b00e61f2",
+        "revision": 1
+      },
+      {
+        "slot_id": "b35a78ef-343f-4150-9cf8-c4506a8342fe",
+        "revision": 1
+      },
+      {
+        "slot_id": "35672440-624a-4f9e-8830-ac02e0c8f2c7",
+        "revision": 1
+      }
+    ],
+    "candidate_digest": "4dc9a6c9c0f2b659381ded7d30ef95f564d26b4b8dabe2ff2c2284d5fca8bf3d",
+    "submission_id": "fc3f65f5-d53b-49e4-9ceb-47752987492f"
+  },
+  "validation": {
+    "candidate_digest": "4dc9a6c9c0f2b659381ded7d30ef95f564d26b4b8dabe2ff2c2284d5fca8bf3d",
+    "warnings": [],
+    "warning_summary": {
+      "total": 0,
+      "returned": 0,
+      "truncated": false
+    }
+  },
+  "receipt": {
+    "ok": true,
+    "work_id": "e6d5b62c-b710-443e-8a7c-c623ae1cef30",
+    "status": "committed",
+    "head": "36991ec96c5687dd6ad5cc72836e63ae5609a8ed",
+    "candidate_digest": "4dc9a6c9c0f2b659381ded7d30ef95f564d26b4b8dabe2ff2c2284d5fca8bf3d",
+    "validation": {
+      "valid": true,
+      "layout": {
+        "purpose_path": "instance/purpose.md",
+        "hypotheses_path": "memory/hypotheses.json"
+      },
+      "profile": {
+        "state": "none",
+        "guidance_version": {
+          "schema_version": 2,
+          "purpose_path": "instance/purpose.md",
+          "purpose_sha256": "f7de0119ab564e6c84a334b4bf93db2d16cc18bd67682618b3ebe1e90009dc21",
+          "config_sha256": null,
+          "profile": null,
+          "delivered_sha256": "f7de0119ab564e6c84a334b4bf93db2d16cc18bd67682618b3ebe1e90009dc21"
+        }
+      },
+      "warnings": [],
+      "warning_summary": {
+        "total": 0,
+        "returned": 0,
+        "truncated": false
+      },
+      "entities": 2,
+      "claims": 2,
+      "sources": 2
+    }
+  },
+  "integration_history": [
+    {
+      "attempt": 1,
+      "submission": {
+        "work_id": "e6d5b62c-b710-443e-8a7c-c623ae1cef30",
+        "attempt": 1,
+        "outputs": [
+          {
+            "slot_id": "63ef1f0e-3113-4292-943c-449e7b3335f4",
+            "revision": 1
+          },
+          {
+            "slot_id": "f6e26268-25fa-4ead-98cf-a6bd6c8891cd",
+            "revision": 1
+          }
+        ],
+        "candidate_digest": "da946d9ebeaa9b639b1118f43d2b37a97584b3fddaacacbe3bfe4bbdc3944ff6",
+        "submission_id": "22ac26d3-faaa-4e91-8935-97d9371770f2"
+      },
+      "submission_hash": "c8645d7e74ff44adfcd5adf0f57c3fdb6d2d071a1640c140ce4f0b8e6cb72211",
+      "validation": {
+        "candidate_digest": "da946d9ebeaa9b639b1118f43d2b37a97584b3fddaacacbe3bfe4bbdc3944ff6",
+        "warnings": [],
+        "warning_summary": {
+          "total": 0,
+          "returned": 0,
+          "truncated": false
+        }
+      }
+    }
+  ]
+}

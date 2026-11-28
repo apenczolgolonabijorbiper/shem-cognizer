@@ -42,8 +42,15 @@ export class HostBinding {
     this.limits = limits;
     this.validators = new Map();
   }
+  get legacyMemory() {
+    return this.config.observation_contract === "remote-worker-v2";
+  }
   async connect(signal) {
     const c = this.config;
+    requireThat(
+      !this.legacyMemory || c.transport === "http",
+      "legacy_http_required",
+    );
     requireThat(
       c.chelm_version === contract.chelm.version &&
         c.harness_version === contract.harness.version,
@@ -178,7 +185,10 @@ export class HostBinding {
         };
       requireThat(
         declarations.host_contracts.every((x) =>
-          ["memory-worker-v3", "cognitive-worker-v2"].includes(x),
+          [
+            this.legacyMemory ? "remote-worker-v2" : "memory-worker-v3",
+            "cognitive-worker-v2",
+          ].includes(x),
         ),
         "unsupported_worker_contract",
       );
@@ -203,27 +213,47 @@ export class HostBinding {
     if (kind === "routing") return "chelm_routing_" + operation;
     return (
       "chelm_" +
-      (kind === "memory"
-        ? "memory_" + operation
-        : this.config.transport === "http"
-          ? cognitiveRemote[operation]
-          : "cognitive_" + operation)
+      (kind === "memory" && this.legacyMemory
+        ? operation === "context"
+          ? "context"
+          : cognitiveRemote[operation]
+        : kind === "memory"
+          ? "memory_" + operation
+          : this.config.transport === "http"
+            ? cognitiveRemote[operation]
+            : "cognitive_" + operation)
     );
   }
   supports(kind) {
-    return [
-      "next",
-      "status",
-      "artifact",
-      "stage",
-      "validate",
-      "submit",
-      "renew",
-      "abandon",
-      ...(kind === "memory"
-        ? ["context", "source", "read", "rebase"]
-        : ["read"]),
-    ].every((op) => this.validators.has(this.name(kind, op)));
+    const operations =
+      kind === "memory" && this.legacyMemory
+        ? [
+            "next",
+            "status",
+            "list",
+            "artifacts",
+            "artifact",
+            "context",
+            "stage",
+            "validate",
+            "submit",
+            "renew",
+            "abandon",
+          ]
+        : [
+            "next",
+            "status",
+            "artifact",
+            "stage",
+            "validate",
+            "submit",
+            "renew",
+            "abandon",
+            ...(kind === "memory"
+              ? ["context", "source", "read", "rebase"]
+              : ["read"]),
+          ];
+    return operations.every((op) => this.validators.has(this.name(kind, op)));
   }
   async cli(command, operation, input, signal) {
     const args = [
@@ -275,8 +305,12 @@ export class HostBinding {
       validate = this.validators.get(name);
     requireThat(validate, "host_capability_missing");
     const args =
-      operation === "next" && kind === "cognitive"
-        ? { ...input, work_kind: "cognitive" }
+      operation === "next" &&
+      (kind === "cognitive" || (kind === "memory" && this.legacyMemory))
+        ? {
+            ...input,
+            work_kind: kind === "cognitive" ? "cognitive" : "analysis",
+          }
         : input;
     requireThat(validate(args), "host_input_invalid");
     if (this.config.transport === "cli")
@@ -295,16 +329,23 @@ export class HostBinding {
       bytes(result) <= this.limits.context_bytes,
       "host_response_budget",
     );
-    this.unwrap(result);
-    return this.unwrap(
-      result.structuredContent ??
+    let value;
+    try {
+      value =
+        result.structuredContent ??
         parse(
           (result.content ?? [])
             .filter((x) => x.type === "text")
             .map((x) => x.text)
             .join(""),
-        ),
-    );
+        );
+    } catch {
+      throw new ShemError(
+        result.isError ? "host_refused" : "invalid_host_response",
+      );
+    }
+    if (result.isError) this.unwrap({ ...value, isError: true });
+    return this.unwrap(value);
   }
   async close() {
     await this.client?.close();

@@ -1,4 +1,11 @@
 import fs from "node:fs";
+import {
+  isLegacy,
+  loadLegacy,
+  checkLegacyFiles,
+  readLegacySource,
+  legacyStatus,
+} from "./legacy.mjs";
 import { randomUUID } from "node:crypto";
 import {
   bytes,
@@ -142,18 +149,27 @@ export class Driver {
           { request_id: s.claim_id, executor: this.config.executor, max: 1 },
           signal,
         );
-        if (work.status === "no-work" || work.status === "deferred") {
+        if (["no-work", "deferred", "busy"].includes(work.status)) {
           s.phase = "no-work";
           s.retry_after_seconds = work.retry_after_seconds ?? 30;
           this.save();
           return this.report();
         }
         requireThat(
-          work.kind === s.queue && work.work_id && work.attempt === 1,
+          work.work_id &&
+            Number.isInteger(work.attempt) &&
+            ((work.kind === s.queue && work.attempt === 1) ||
+              (s.queue === "memory" &&
+                this.host.legacyMemory &&
+                isLegacy(work) &&
+                work.attempt >= 1)),
           "unexpected_assignment",
         );
         requireThat(
-          s.queue !== "memory" || work.worker_contract === 3,
+          s.queue !== "memory" ||
+            (this.host.legacyMemory
+              ? isLegacy(work)
+              : work.worker_contract === 3),
           "unsupported_worker_contract",
         );
         s.work = work;
@@ -177,7 +193,15 @@ export class Driver {
       s.submission && identity(s.submission) === s.submission_hash,
       "submission_changed",
     );
-    const status = await this.host.call(s.queue, "status", this.args(), signal);
+    const status = isLegacy(s.work)
+      ? await legacyStatus(this, signal)
+      : await this.host.call(s.queue, "status", this.args(), signal);
+    if (
+      isLegacy(s.work) &&
+      status.kind === "integration" &&
+      status.attempt > s.work.attempt
+    )
+      return this.integrate(status, signal);
     s.recovery_status = status.status;
     if (status.receipt?.status === "committed") {
       s.receipt = status.receipt;
@@ -187,7 +211,7 @@ export class Driver {
       return this.report();
     }
     requireThat(
-      !["abandoned", "cancelled", "expired", "failed"].includes(status.status),
+      ["assigned", "staging", "submitted"].includes(status.status),
       "submission_unresolved",
     );
     const receipt = await this.host.call(
@@ -196,12 +220,49 @@ export class Driver {
       s.submission,
       signal,
     );
+    if (isLegacy(s.work) && receipt.status === "integration-required")
+      return this.integrate(receipt.work_unit, signal);
     requireThat(receipt.status === "committed", "publication_unconfirmed");
     s.receipt = receipt;
     s.phase = "committed";
     s.error = null;
     this.save();
     return this.report();
+  }
+  async integrate(work, signal) {
+    const s = this.state;
+    requireThat(
+      isLegacy(work) &&
+        work.kind === "integration" &&
+        work.work_id === s.work.work_id &&
+        work.attempt === s.work.attempt + 1,
+      "integration_binding_mismatch",
+    );
+    s.integration_history ??= [];
+    s.integration_history.push({
+      attempt: s.work.attempt,
+      submission: s.submission,
+      submission_hash: s.submission_hash,
+      validation: s.validation,
+    });
+    s.work = work;
+    for (const key of [
+      "submission",
+      "submission_hash",
+      "files",
+      "outputs",
+      "validation",
+      "messages",
+    ])
+      delete s[key];
+    s.revision = 1;
+    s.phase = work.receipt?.status === "committed" ? "committed" : "loading";
+    s.error = null;
+    if (s.phase === "committed") s.receipt = work.receipt;
+    this.save();
+    if (s.phase === "committed") return this.report();
+    // Keep the original elapsed, inference and tool budgets across every handoff.
+    return this.resume(signal);
   }
   async artifact(item, signal) {
     let offset = 0,
@@ -216,7 +277,7 @@ export class Driver {
         signal,
       );
       const part =
-        this.state.queue === "memory"
+        this.state.queue === "memory" && !isLegacy(this.state.work)
           ? Buffer.from(r.base64, "base64")
           : Buffer.from(r.text, "utf8");
       parts.push(part);
@@ -239,17 +300,71 @@ export class Driver {
   async load(signal) {
     const s = this.state,
       w = s.work;
-    const protocol = {};
-    // Retry loading against the same immutable assignment. Every artifact is independently hashed.
-    for (const item of w.artifacts ?? []) {
-      requireThat(
-        contract.protocol_hashes[item.path] === item.sha256,
-        "upstream_protocol_changed",
-      );
-      protocol[item.path] = await this.artifact(item, signal);
+    const legacy = isLegacy(w);
+    let protocol = {},
+      sources = [],
+      retained;
+    if (legacy) {
+      const loaded = await loadLegacy(this, signal);
+      for (const [name, item] of Object.entries(loaded.protocol)) {
+        requireThat(
+          contract.protocol_hashes[name] === item.sha256,
+          "upstream_protocol_changed",
+        );
+        protocol[name] = item.text;
+      }
+      sources = loaded.sources;
+      retained = loaded.retained;
+    } else {
+      // Every immutable assignment artifact is independently hashed.
+      for (const item of w.artifacts ?? []) {
+        requireThat(
+          contract.protocol_hashes[item.path] === item.sha256,
+          "upstream_protocol_changed",
+        );
+        protocol[item.path] = await this.artifact(item, signal);
+      }
+      if (s.queue === "memory")
+        for (const source of w.sources) {
+          let offset = 0,
+            parts = [];
+          while (true) {
+            const r = await this.call(
+              "source",
+              { source_id: source.id, offset, max_bytes: 65536 },
+              signal,
+            );
+            const b = Buffer.from(r.base64, "base64");
+            requireThat(
+              b.length > 0 || (offset === 0 && r.total_bytes === 0),
+              "source_pagination_stalled",
+            );
+            parts.push(b);
+            offset += b.length;
+            requireThat(
+              offset <= this.config.limits.context_bytes &&
+                offset <= r.total_bytes,
+              "source_budget",
+            );
+            if (offset === r.total_bytes) break;
+          }
+          const data = Buffer.concat(parts);
+          requireThat(hash(data) === source.sha256, "source_hash_mismatch");
+          sources.push({
+            id: source.id,
+            sha256: source.sha256,
+            text: data.toString("utf8"),
+          });
+        }
     }
-    const expected =
-      s.queue === "memory"
+    const expected = legacy
+      ? [
+          "AGENTS.md",
+          "docs/PROCESSING.md",
+          "docs/ANALYSIS_WORKFLOW.md",
+          "docs/MEMORY_MODEL.md",
+        ]
+      : s.queue === "memory"
         ? [
             "docs/MEMORY_PROVIDERS.md",
             "docs/MEMORY_MODEL.md",
@@ -265,39 +380,6 @@ export class Driver {
       expected.every((p) => protocol[p]),
       "protocol_missing",
     );
-    const sources = [];
-    if (s.queue === "memory")
-      for (const source of w.sources) {
-        let offset = 0,
-          parts = [];
-        while (true) {
-          const r = await this.call(
-            "source",
-            { source_id: source.id, offset, max_bytes: 65536 },
-            signal,
-          );
-          const b = Buffer.from(r.base64, "base64");
-          requireThat(
-            b.length > 0 || (offset === 0 && r.total_bytes === 0),
-            "source_pagination_stalled",
-          );
-          parts.push(b);
-          offset += b.length;
-          requireThat(
-            offset <= this.config.limits.context_bytes &&
-              offset <= r.total_bytes,
-            "source_budget",
-          );
-          if (offset === r.total_bytes) break;
-        }
-        const data = Buffer.concat(parts);
-        requireThat(hash(data) === source.sha256, "source_hash_mismatch");
-        sources.push({
-          id: source.id,
-          sha256: source.sha256,
-          text: data.toString("utf8"),
-        });
-      }
     s.messages = [
       {
         role: "system",
@@ -318,8 +400,10 @@ export class Driver {
           assignment: w,
           declared_executor: this.config.executor,
           sources,
-          output_contract:
-            s.queue === "memory"
+          ...(legacy ? { retained_files: retained } : {}),
+          output_contract: legacy
+            ? "Return complete contents for changed issued slots only: JSON objects for .json and text strings for .md. Preserve all unrelated retained records, hypotheses, questions, IDs and corrections. Do not return changes.json or processed/lock files. Include every required and needs_regeneration slot. Journal must contain exact Started: <claimed_at> and guidance_version: <guidance_identity> lines and declared_executor.model; name sources, uncertainty, actual checks and a durable report pointer keyed by work/attempt. Host checks remain pending. For integration, regenerate summaries and journal only; structured conflicts require refusal."
+            : s.queue === "memory"
               ? "Return changes.json with semantic operations. Binding, source IDs, stable run/attempt IDs must match the assignment. Include an append_journal and append_verification; host checks are pending."
               : "Return result.json matching the delivered schema; learning.json is separate and allowed only for propose_learning. Preserve task.binding and task_id.",
         }),
@@ -386,8 +470,9 @@ export class Driver {
         break;
       }
       if (step.type === "read") {
-        const allowed =
-          s.queue === "memory"
+        const allowed = isLegacy(s.work)
+          ? ["context", "source"]
+          : s.queue === "memory"
             ? ["context", "source", "read"]
             : ["context", "source", "receipt"];
         requireThat(allowed.includes(step.operation), "read_not_allowed");
@@ -413,6 +498,14 @@ export class Driver {
         await this.finishRead(signal);
       } else if (step.type === "final") {
         s.files = step.files;
+        if (isLegacy(s.work)) checkLegacyFiles(s.work, s.files);
+        else
+          requireThat(
+            Object.values(s.files).every(
+              (v) => v && typeof v === "object" && !Array.isArray(v),
+            ),
+            "output_type_invalid",
+          );
         if (s.queue === "cognitive") {
           const receipt = await this.call(
             "read",
@@ -440,7 +533,10 @@ export class Driver {
     const s = this.state,
       read = s.pending_read;
     requireThat(read, "pending_read_missing");
-    const result = await this.call(read.operation, read.input, signal);
+    const result =
+      isLegacy(s.work) && read.operation === "source"
+        ? await readLegacySource(this, read.input, signal)
+        : await this.call(read.operation, read.input, signal);
     s.messages.push({
       role: "user",
       content: JSON.stringify({ untrusted_tool_result: result }),
@@ -464,8 +560,10 @@ export class Driver {
         const slot = s.work.output_slots.find((slot) => slot.path === name);
         requireThat(slot, "unissued_output");
         let offset = 0;
-        const text = JSON.stringify(file),
-          parts = chunks(text, Math.min(32768, s.work.limits.chunk_bytes));
+        const text = typeof file === "string" ? file : JSON.stringify(file),
+          parts = text.length
+            ? chunks(text, Math.min(32768, s.work.limits.chunk_bytes))
+            : [""];
         for (let i = 0; i < parts.length; i++) {
           const result = await this.call(
             "stage",
@@ -506,7 +604,19 @@ export class Driver {
       try {
         checked = await this.call("validate", { outputs }, signal);
       } catch (error) {
-        if (s.repairs >= l.repairs) throw error;
+        if (
+          s.repairs >= l.repairs ||
+          ![
+            "host_validation_failed",
+            "host_bad_outputs",
+            "host_guidance_missing",
+            "host_journal_missing",
+            "host_model_mismatch",
+            "host_input_invalid",
+            "host_binding_mismatch",
+          ].includes(error.code)
+        )
+          throw error;
         s.repairs++;
         s.revision++;
         s.messages.push({
@@ -528,8 +638,11 @@ export class Driver {
       );
       s.validation = {
         candidate_digest: checked.candidate_digest,
-        warnings: checked.warnings ?? [],
-        warning_summary: checked.warning_summary ?? null,
+        warnings: checked.warnings ?? checked.validation?.warnings ?? [],
+        warning_summary:
+          checked.warning_summary ??
+          checked.validation?.warning_summary ??
+          null,
       };
       this.save();
       requireThat(
@@ -558,11 +671,11 @@ export class Driver {
       return;
     // Renew only the owned assignment. Provider HEAD movement must be reviewed before publication.
     s.renewal_pending = true;
-    s.rebase_required ||= s.queue === "memory";
+    s.rebase_required ||= s.queue === "memory" && !isLegacy(s.work);
     this.save();
     const renewed = await this.call("renew", {}, signal);
     s.work.expires_at = renewed.expires_at;
-    s.rebase_required ||= s.queue === "memory";
+    s.rebase_required ||= s.queue === "memory" && !isLegacy(s.work);
     s.renewal_pending = false;
     this.save();
   }
@@ -575,11 +688,11 @@ export class Driver {
         !["submit_pending", "inference_pending"].includes(s.phase),
       "reconcile_before_renew",
     );
-    if (s.queue === "memory")
+    if (s.queue === "memory" && !isLegacy(s.work))
       requireThat(s.outputs, "draft_required_for_rebase");
     const renewed = await this.call("renew", {}, signal);
     s.work.expires_at = renewed.expires_at;
-    if (s.queue === "memory") {
+    if (s.queue === "memory" && !isLegacy(s.work)) {
       const rebased = await this.call("rebase", { outputs: s.outputs }, signal);
       s.work = { ...s.work, ...rebased };
       s.messages.push({

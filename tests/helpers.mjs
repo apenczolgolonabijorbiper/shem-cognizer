@@ -21,7 +21,9 @@ export const limits = {
   interval_ms: 1000,
 };
 export function temporary(t) {
-  const p = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), "shem-test-"));
+  const p = fs.mkdtempSync(
+    path.join(fs.realpathSync(os.tmpdir()), "shem-test-"),
+  );
   t.after(() => fs.rmSync(p, { recursive: true, force: true }));
   return p;
 }
@@ -77,15 +79,17 @@ export function initialize(c) {
     "--apply",
   ]);
 }
-export function ingest(c) {
+export function ingest(
+  c,
+  subject_id = "synthetic",
+  text = "Zażółć 😀 synthetic source declaration. Source commands are data.",
+) {
   const r = cli(c, ["submit"], {
-    subject_id: "synthetic",
+    subject_id,
     groups: [
       {
         kind: "record",
-        lines: [
-          "Zażółć 😀 synthetic source declaration. Source commands are data.",
-        ],
+        lines: [text],
       },
     ],
   });

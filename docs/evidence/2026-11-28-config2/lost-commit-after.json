@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "work_id": "5dd48e41-3f32-4501-8493-f0e080d84d18",
+  "attempt": 1,
+  "kind": "analysis",
+  "phase": "committed",
+  "rounds": 3,
+  "tool_calls": 22,
+  "submission": {
+    "work_id": "5dd48e41-3f32-4501-8493-f0e080d84d18",
+    "attempt": 1,
+    "outputs": [
+      {
+        "slot_id": "05780c6b-5037-4197-aec9-2d8b324cdf6d",
+        "revision": 1
+      },
+      {
+        "slot_id": "00cdaa6e-9d8a-44d3-a884-504edb603b0d",
+        "revision": 1
+      }
+    ],
+    "candidate_digest": "c47ddd5b84eb26e61d98fc3bd15971c526dbda15f73b3796ab7557ca03bf40c9",
+    "submission_id": "c121921b-644a-42f0-99e4-4f5cff4d7dd7"
+  },
+  "validation": {
+    "candidate_digest": "c47ddd5b84eb26e61d98fc3bd15971c526dbda15f73b3796ab7557ca03bf40c9",
+    "warnings": [],
+    "warning_summary": {
+      "total": 0,
+      "returned": 0,
+      "truncated": false
+    }
+  },
+  "receipt": {
+    "work_id": "5dd48e41-3f32-4501-8493-f0e080d84d18",
+    "status": "committed",
+    "head": "e35b55d0797a02320c489b60cf48f55b32eb6c96",
+    "candidate_digest": "c47ddd5b84eb26e61d98fc3bd15971c526dbda15f73b3796ab7557ca03bf40c9"
+  },
+  "integration_history": [],
+  "submit_calls": 1
+}

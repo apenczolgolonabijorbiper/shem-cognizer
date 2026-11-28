@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "work_id": "4fef82c0-6e75-4add-a74d-e380f70f7e73",
+  "attempt": 1,
+  "kind": "analysis",
+  "phase": "submit_pending",
+  "rounds": 3,
+  "tool_calls": 22,
+  "submission": {
+    "work_id": "4fef82c0-6e75-4add-a74d-e380f70f7e73",
+    "attempt": 1,
+    "outputs": [
+      {
+        "slot_id": "11467a42-5661-44e6-9959-21471ff553ad",
+        "revision": 1
+      },
+      {
+        "slot_id": "d400d98e-5ca7-42e5-9350-8b1fbbae337c",
+        "revision": 1
+      }
+    ],
+    "candidate_digest": "85766de32087bab46fdbace590449b61126bb12dae3f4c23307148efc1fdd270",
+    "submission_id": "944c28f9-f2b2-4ee4-95b5-1fde8c6a6ea8"
+  },
+  "validation": {
+    "candidate_digest": "85766de32087bab46fdbace590449b61126bb12dae3f4c23307148efc1fdd270",
+    "warnings": [],
+    "warning_summary": {
+      "total": 0,
+      "returned": 0,
+      "truncated": false
+    }
+  },
+  "receipt": null,
+  "integration_history": []
+}

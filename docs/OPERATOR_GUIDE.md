@@ -8,8 +8,8 @@ and operational state outside vendor directories and IIS public roots.
 Copy examples/local.json to a private operator path and replace every placeholder.
 Select exactly the verified Chelm 1.4.0 / Harness 0.14.0 pair; use Chelm's documented
 package preparation and runtime upgrade procedures separately. Shem neither
-initializes/upgrades a runtime nor selects a provider. Observation processing in
-this candidate requires an already selected config-3 provider.
+initializes/upgrades a runtime nor selects a provider. Default observation processing requires an already selected config-3 provider.
+For config-2, use the explicit HTTP recipe below; no automatic fallback occurs.
 
 Configure your actual gateway's compatible chat-completions base URL and model.
 For example a corporate `/api/mli/v1` prefix is retained; Shem appends only
@@ -134,3 +134,36 @@ node tools/package.mjs --candidate
 The scripted agent and fake model endpoints used by tests are test-only. Keep real
 API, agent and semantic acceptance separate, retain exact synthetic inputs/outputs,
 and do not introduce synthetic facts into an existing consumer runtime.
+
+## Config-2 observation slots
+
+For an existing config-2 runtime, start the published Chelm HTTP MCP service using
+its operator instructions, provision the authenticated routing worker, and copy the
+[examples/remote-legacy.json](../examples/remote-legacy.json). Its explicit selector is:
+
+```json
+"observation_contract": "remote-worker-v2"
+```
+
+Keep `queues: ["memory"]` for observation-only processing. Run the same
+`doctor`, `once`, `status` and `resume` commands. This option requires HTTP;
+a local loopback HTTP service uses the identical contract. CLI/stdio config-2
+file-worker-v1 bindings are not implemented. Omitting the field or selecting
+`memory-worker-v3` keeps the config-3 provider path; mismatched runtimes fail closed.
+This option does not upgrade or change the owner's storage configuration.
+
+The adapter reads and verifies the issued protocol/source/file artifacts, stages
+complete changed files into issued slots, and requires host validation plus an actual
+committed receipt. JSON outputs are objects; Markdown outputs are strings. Retain
+unrelated claims, hypotheses, questions and corrections. Never submit a processed
+ledger, lock, provider changes.json or any unissued file.
+
+If a concurrent publication needs integration review, Shem retains the original
+submission record, loads the host's new attempt, and regenerates only issued
+summaries and its journal within the original inference/tool/time budgets. A lost
+handoff response is recovered with authenticated assignment list/status reads.
+The old attempt is never resubmitted after discovering a new one. Source/policy
+changes and opaque failures stop processing; inspect the saved diagnostic and
+abandon/reclaim explicitly. Unknown host status cannot trigger a submission retry.
+These deterministic paths have synthetic qualification only, without a model-quality
+verdict or an operational deployment certification.

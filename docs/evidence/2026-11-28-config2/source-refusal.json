@@ -1,0 +1,16 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "work_id": "fca0e103-4a3a-4a55-9f6c-b7bd81c4fab1",
+  "attempt": 1,
+  "kind": "analysis",
+  "phase": "draft",
+  "rounds": 3,
+  "tool_calls": 22,
+  "submission": null,
+  "validation": null,
+  "receipt": null,
+  "integration_history": [],
+  "inference_calls": 3,
+  "automatic_repair": false
+}
