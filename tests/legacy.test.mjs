@@ -44,6 +44,10 @@ function retain(name, store, extra = {}) {
 
 async function fixture(t) {
   const c = configAt(temporary(t));
+  // Published Config-2 validation/merge/publication starts multiple Git and
+  // Harness processes. Allow Windows runner overhead within the existing cycle
+  // budget; keep the shared limits and production request defaults unchanged.
+  c.limits = { ...c.limits, request_ms: 60000 };
   cli(c, ["init", "--harness", process.env.SHEM_HARNESS_ROOT]); // Config 2; never upgrade it.
   ingest(
     c,

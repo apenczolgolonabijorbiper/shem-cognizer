@@ -50,7 +50,7 @@
     "tests/integration.test.mjs": "6422cebf8504554c39927843af7b72712222a30943fdca9ab6f308e847dc4072",
     "tests/legacy-safety.test.mjs": "ac50d15f68161a3ba331bffdacdbf4458012f5fc67febc8c65d2eec41067072c",
     "tests/legacy-steps.mjs": "72e2e7bfe4b4227af9bb00ab7e43cebc7b9650800603e285de564ca237788d6c",
-    "tests/legacy.test.mjs": "6e6aa23f0c555ee9cb5f1550348e9480f4a03c82abe0c0a88866b83d0b32ceb6",
+    "tests/legacy.test.mjs": "ff4dcddbabd2063d1959db2c207d9c727a162fb98b1b75ca7916d6f88d277b55",
     "tests/parity.test.mjs": "d6d8604acf7ea1a5d11bc95f7660b9c28f124e8fea54512e9bd65a2108b00b72",
     "tests/safety.test.mjs": "ddcb4c0664a93e3a152320f2246092ceb9f5290ef261a4d587b7b9b65988d669",
     "tests/scripted-steps.mjs": "40b47a794e4032409b80ce6b9a88c09cf24d94cf9965554b8dd4fb3b6ea9b322",
