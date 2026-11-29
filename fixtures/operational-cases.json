@@ -55,7 +55,10 @@
       "id": "read-only-learning",
       "input": {
         "mode": "read_only",
-        "files": ["result.json", "learning.json"]
+        "files": [
+          "result.json",
+          "learning.json"
+        ]
       },
       "expect": {
         "outcome": "read_only_learning_forbidden"
@@ -122,7 +125,9 @@
       "id": "validation-warning",
       "input": {
         "validation": "pass",
-        "warnings": ["review-needed"]
+        "warnings": [
+          "review-needed"
+        ]
       },
       "expect": {
         "publication": false,
@@ -148,6 +153,87 @@
       },
       "expect": {
         "error": "host_refused",
+        "receipt_invented": false
+      }
+    },
+    {
+      "id": "legacy-explicit-selection",
+      "input": {
+        "transport": "stdio",
+        "observation_contract": "remote-worker-v2"
+      },
+      "expect": {
+        "claims": 0,
+        "outcome": "legacy_http_required"
+      }
+    },
+    {
+      "id": "legacy-output-isolation",
+      "input": {
+        "kind": "integration",
+        "files": [
+          "memory/graph.json",
+          "changes.json",
+          "memory/processed.json"
+        ]
+      },
+      "expect": {
+        "outcome": "unissued_output",
+        "publication": false
+      }
+    },
+    {
+      "id": "legacy-integration-handoff-loss",
+      "input": {
+        "phase": "submit_pending",
+        "host_attempt": 2,
+        "local_attempt": 1,
+        "status_error": "opaque-refusal"
+      },
+      "expect": {
+        "operations": [
+          "status",
+          "list",
+          "status"
+        ],
+        "state": "loading",
+        "old_submission_retried": false,
+        "budgets_reset": false
+      }
+    },
+    {
+      "id": "legacy-late-commit",
+      "input": {
+        "phase": "submit_pending",
+        "host_attempt": 2,
+        "receipt": "committed",
+        "local_deadline": "expired"
+      },
+      "expect": {
+        "state": "committed",
+        "inference_calls": 0,
+        "submit_calls": 0
+      }
+    },
+    {
+      "id": "unknown-host-submission-status",
+      "input": {
+        "phase": "submit_pending",
+        "host_status": "unknown"
+      },
+      "expect": {
+        "outcome": "submission_unresolved",
+        "submit_calls": 0
+      }
+    },
+    {
+      "id": "legacy-policy-source-drift",
+      "input": {
+        "phase": "draft",
+        "host_error": "policy_changed or source_changed"
+      },
+      "expect": {
+        "automatic_inference_repair": false,
         "receipt_invented": false
       }
     }

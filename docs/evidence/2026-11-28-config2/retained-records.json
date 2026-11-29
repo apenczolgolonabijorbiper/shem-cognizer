@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "work_id": "5dfb8ccd-f4f3-4965-9ba7-052b71e0589d",
+  "attempt": 1,
+  "kind": "analysis",
+  "phase": "committed",
+  "rounds": 3,
+  "tool_calls": 22,
+  "submission": {
+    "work_id": "5dfb8ccd-f4f3-4965-9ba7-052b71e0589d",
+    "attempt": 1,
+    "outputs": [
+      {
+        "slot_id": "cc6c163b-0c1b-40f0-a93e-104106649632",
+        "revision": 1
+      },
+      {
+        "slot_id": "917cc482-0d3d-49cc-801f-f0f8db01ef60",
+        "revision": 1
+      }
+    ],
+    "candidate_digest": "11dd4c2b60bb84a70abfa0e10f3996cb0acc47b58eddb81a7d5d9fe761b8c940",
+    "submission_id": "314a8ab8-1a74-47c4-acb0-6cf554d5d8b9"
+  },
+  "validation": {
+    "candidate_digest": "11dd4c2b60bb84a70abfa0e10f3996cb0acc47b58eddb81a7d5d9fe761b8c940",
+    "warnings": [],
+    "warning_summary": {
+      "total": 0,
+      "returned": 0,
+      "truncated": false
+    }
+  },
+  "receipt": {
+    "ok": true,
+    "work_id": "5dfb8ccd-f4f3-4965-9ba7-052b71e0589d",
+    "status": "committed",
+    "head": "483e1d5960a694ef1a940d795ebda15551db8345",
+    "candidate_digest": "11dd4c2b60bb84a70abfa0e10f3996cb0acc47b58eddb81a7d5d9fe761b8c940",
+    "validation": {
+      "valid": true,
+      "layout": {
+        "purpose_path": "instance/purpose.md",
+        "hypotheses_path": "memory/hypotheses.json"
+      },
+      "profile": {
+        "state": "none",
+        "guidance_version": {
+          "schema_version": 2,
+          "purpose_path": "instance/purpose.md",
+          "purpose_sha256": "f7de0119ab564e6c84a334b4bf93db2d16cc18bd67682618b3ebe1e90009dc21",
+          "config_sha256": null,
+          "profile": null,
+          "delivered_sha256": "f7de0119ab564e6c84a334b4bf93db2d16cc18bd67682618b3ebe1e90009dc21"
+        }
+      },
+      "warnings": [],
+      "warning_summary": {
+        "total": 0,
+        "returned": 0,
+        "truncated": false
+      },
+      "entities": 2,
+      "claims": 2,
+      "sources": 2
+    }
+  },
+  "integration_history": [],
+  "claim_count": 2,
+  "prior_claim_preserved": true
+}

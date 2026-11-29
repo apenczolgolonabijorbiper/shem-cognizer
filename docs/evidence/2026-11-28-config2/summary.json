@@ -1,0 +1,278 @@
+{
+  "recorded_at": "2026-11-28",
+  "qualification": "synthetic deterministic only",
+  "no_language_model_used": true,
+  "runtime": "Node v24.22.3",
+  "platform": "Linux",
+  "published_pair": {
+    "chelm": "1.4.0",
+    "harness": "0.14.0"
+  },
+  "full_suite": {
+    "counts": {
+      "tests": 43,
+      "pass": 43,
+      "fail": 0,
+      "skipped": 0
+    },
+    "checks": [
+      {
+        "name": "published pair cli / process: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair cli / structured_text: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair cli / native_tools: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair stdio / process: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair stdio / structured_text: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair stdio / native_tools: observation and grounded cognitive receipt",
+        "status": "pass"
+      },
+      {
+        "name": "empty inbox question needs_input independently from observation leases",
+        "status": "pass"
+      },
+      {
+        "name": "published pair HTTP MCP / process: scoped routing, source processing and result receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair HTTP MCP / native_tools: scoped routing, source processing and result receipt",
+        "status": "pass"
+      },
+      {
+        "name": "published pair HTTP MCP / response_loss: scoped routing, source processing and result receipt",
+        "status": "pass"
+      },
+      {
+        "name": "provider renewal requires a reviewed rebase and new staged revision",
+        "status": "pass"
+      },
+      {
+        "name": "host validation rejects a fabricated source quotation; no completion is invented",
+        "status": "pass"
+      },
+      {
+        "name": "legacy adapter requires explicit HTTP selection; provider slot mapping stays separate",
+        "status": "pass"
+      },
+      {
+        "name": "legacy complete files preserve JSON/text types and forbid provider/ledger and unissued integration outputs",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status unknown",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status expired",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status cancelled",
+        "status": "pass"
+      },
+      {
+        "name": "lost integration handoff is reconciled before expired local budget; old submission is never retried",
+        "status": "pass"
+      },
+      {
+        "name": "an already committed integration discovered after response loss needs no new inference",
+        "status": "pass"
+      },
+      {
+        "name": "MCP errors retain only a valid structured refusal code, never the server message",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 moved HEAD requires bounded integration review",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 policy change stops the old draft without automatic inference repair",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 source change stops the old draft without automatic inference repair",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 lost committed response recovers the actual receipt without resubmission",
+        "status": "pass"
+      },
+      {
+        "name": "source/specification/fixture inventory and hashes match",
+        "status": "pass"
+      },
+      {
+        "name": "source, spec and fixture tampering each fail closed",
+        "status": "pass"
+      },
+      {
+        "name": "response loss after commit: restart recovers receipt without submit or inference",
+        "status": "pass"
+      },
+      {
+        "name": "unknown publication retries identical frozen identity, even after local deadline",
+        "status": "pass"
+      },
+      {
+        "name": "changed submission and unknown inference cannot silently replay",
+        "status": "pass"
+      },
+      {
+        "name": "private state locks competing writers and refuses a different endpoint scope",
+        "status": "pass"
+      },
+      {
+        "name": "UTF-8 uploads preserve every scalar and exact byte offsets",
+        "status": "pass"
+      },
+      {
+        "name": "config rejects secrets in URLs, unknown keys and unqualified pairs",
+        "status": "pass"
+      },
+      {
+        "name": "typed inference decisions reject action tools, malformed arguments and extra fields",
+        "status": "pass"
+      },
+      {
+        "name": "HTTP errors never disclose provider bodies or credentials",
+        "status": "pass"
+      },
+      {
+        "name": "stream fragments, CRLF boundaries and Unicode are parsed; missing DONE is unknown",
+        "status": "pass"
+      },
+      {
+        "name": "shell-free delegated process is bounded and cancellation is explicit",
+        "status": "pass"
+      },
+      {
+        "name": "unapproved pair refuses connection before claims",
+        "status": "pass"
+      },
+      {
+        "name": "stopped work cannot be archived into a new claim",
+        "status": "pass"
+      },
+      {
+        "name": "persisted read recovery uses the original read identity before inference",
+        "status": "pass"
+      },
+      {
+        "name": "result bindings and action authority cannot be overridden by a read decision",
+        "status": "pass"
+      },
+      {
+        "name": "a rotated token resolving to another principal cannot recover or claim under old identity",
+        "status": "pass"
+      }
+    ]
+  },
+  "final_config2_regression": {
+    "counts": {
+      "tests": 14,
+      "pass": 14,
+      "fail": 0,
+      "skipped": 0
+    },
+    "checks": [
+      {
+        "name": "legacy adapter requires explicit HTTP selection; provider slot mapping stays separate",
+        "status": "pass"
+      },
+      {
+        "name": "legacy complete files preserve JSON/text types and forbid provider/ledger and unissued integration outputs",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status unknown",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status expired",
+        "status": "pass"
+      },
+      {
+        "name": "unknown legacy submission cannot retry from host status cancelled",
+        "status": "pass"
+      },
+      {
+        "name": "lost integration handoff is reconciled before expired local budget; old submission is never retried",
+        "status": "pass"
+      },
+      {
+        "name": "an already committed integration discovered after response loss needs no new inference",
+        "status": "pass"
+      },
+      {
+        "name": "MCP errors retain only a valid structured refusal code, never the server message",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 moved HEAD requires bounded integration review",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 policy change stops the old draft without automatic inference repair",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 source change stops the old draft without automatic inference repair",
+        "status": "pass"
+      },
+      {
+        "name": "config-2 lost committed response recovers the actual receipt without resubmission",
+        "status": "pass"
+      }
+    ]
+  },
+  "semantic_verdict": null,
+  "actual_agent_qualification": false,
+  "release_ready": false,
+  "source_sha256": {
+    "src/config.mjs": "25d9a4852ac5e8782e35e045c3cbbf3930ec4d85290ffc385d57c57d38324ec3",
+    "src/driver.mjs": "c2cf5c57c054d65806492990616c8e2aeeac720bba43f122a7b0f869ac82865d",
+    "src/host.mjs": "007ae597926fa5093eb467988c84b85b62bcd6c8bb24fe1ec8a69687c579a918",
+    "src/inference.mjs": "a818688d3c20578b52526086bc2c4c6478d8afa9625cbb8a9ea8efaf1d273732",
+    "src/legacy.mjs": "def7adda8ad6216e81e984c7290414b83d213ab063f5384a95ebdf50b06597b8",
+    "src/process.mjs": "f4bea412e76206d9c2e351d1e16f8170f397ce1f376fbeb8d452042733bf0b0f",
+    "src/state.mjs": "9bd4420d74794c21b7afc09af050bb5cde138057f822317e9196e96ab9c966bb",
+    "src/util.mjs": "f125f0ed0354d08afe898843cec874ba0ebf71e46ce379d6f052640f6f6c7a07"
+  },
+  "latest_release_check": {
+    "chelm": "1.4.1",
+    "harness": "0.16.0",
+    "host_approved_through": "0.15.0",
+    "new_pair_qualified": false
+  }
+}

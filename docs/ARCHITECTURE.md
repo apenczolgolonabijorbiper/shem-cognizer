@@ -14,11 +14,18 @@ objects. No owner runtime needs a Shem process for other agents to use Chelm.
 | StateStore | Private invocation recovery and retained completion evidence; no replacement canonical store |
 | Application/operator | Intake, domain guidance, learning authorization, selection, supervision and external actions |
 
-The implemented observation path requires explicitly selected provider config 3,
+The default observation path requires explicitly selected provider config 3,
 semantic changes v1, host API v2 and memory worker v3. Cognitive v1 uses its own
 queue, immutable task binding and host evidence receipts independently of inbox
 state or observation processing leases. Read-only tasks cannot submit learning.
 Propose-learning uses a separate issued learning slot; Shem has no approval API.
+
+An isolated config-2 adapter in `src/legacy.mjs` uses remote-worker-v2 HTTP slots
+when explicitly selected. It stages complete JSON/text files, reads retained records
+and original sources, and handles host-issued integration attempts. Provider changes
+never enter this adapter. A lost integration handoff is reconciled through the same
+authenticated principal's assignment list/status before any new cognition. The same
+contract works with a local loopback service; direct file-worker-v1 is still unbound.
 
 All transports use the same typed result pipeline. API-specific messages remain
 inside the inference adapter. A process adapter receives a versioned bounded step
