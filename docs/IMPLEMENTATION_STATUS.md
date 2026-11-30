@@ -26,8 +26,8 @@ has no local-session checkpoint adapter yet.
 | #5 driver | Delivered Harness procedures, bounded typed reads, shared candidate pipeline, no action/approval tools | Full semantic adversarial/identity/temporal evaluation |
 | #6 observations | Semantic changes via config-3 worker v3 on all three transports; isolated config-2 HTTP slots, retained-record processing and bounded integration/lost-response recovery | Native local config-2 file-worker-v1 and full question/hypothesis/correction/conflict acceptance |
 | #7 tasks | Independent cognitive queue, bound messages, read-only/propose-learning slot distinction, trusted receipts | Branching/continuation/cancellation and reviewed learning acceptance matrix |
-| #8 agents | Shell-free process adapter with bound request/result and owned process cleanup | Real agent qualification; optional explicit-delegation MCP adapter/external tools not implemented |
-| #9 recovery | Private durable phases, frozen claim/submission IDs, status-first commit recovery, finite scheduling, renewal/rebase review; config-2 next-attempt reconciliation without resetting budgets | Full process-kill fault matrix, local-session checkpoint adapter; stale local lock requires supervised recovery |
+| #8 agents | Shell-free process adapter; explicit MCP start/status/cancel adapter on stdio/HTTP; queue/schema-pinned external read tools with separate credentials and untrusted results | Real agent/server qualification and production service deployment; no generic Work/Cursor launch API |
+| #9 recovery | Private durable phases, frozen claim/submission IDs, status-first commit recovery, finite scheduling, renewal/rebase review; config-2 next-attempt reconciliation; durable received decisions/final receipts and MCP status-only recovery | Wider owner-restart/claim-fault matrix and local-session checkpoint adapter; stale local lock requires supervised recovery |
 | #10 setup | Validated private config, doctor/status/once/resume/renew/abandon/loop, remote/Windows guidance | Actual consumer Windows/IIS deployment evidence and automated switch qualification |
 | #11 provenance | Requested/observed/unknown metadata, token bounds, private retained reports, separate validation/receipt/semantic/checkpoint states | Broader provider cost/cache metrics and budget qualification |
 | #12 portability | SudoLang operational spec, portable fault vectors, schemas, traceability, manifest/change parity checks | Alternate-language implementation certification not claimed |
@@ -64,3 +64,18 @@ Latest release/catalog source checks:
 - https://github.com/apenczolgolonabijorbiper/chelm-host/releases/tag/v1.4.1
 - https://github.com/apenczolgolonabijorbiper/golem14-harness/releases/tag/v0.16.0
 - https://github.com/apenczolgolonabijorbiper/chelm-host/blob/v1.4.1/harness-compatibility.json
+
+Continuation on **2026-11-30** adds explicit MCP delegation and external read
+bindings, durable received-decision/final-receipt recovery and seven actual child
+termination boundaries. [Retained evidence](evidence/2026-11-30-mcp/README.md):
+**77/77 deterministic checks pass**, zero skipped, Linux / Node 24.22.3, against
+the unchanged verified 1.4.0 / 0.14.0 pair. MCP fixtures are scripted services;
+these results do not qualify an actual model, agent or semantic outcome.
+
+The latest releases/catalog were rechecked on 2026-11-30; the 1.4.1 / 0.16.0
+mismatch remains. No compatibility pin or release gate is widened. Native local
+config-2 file-worker-v1, local-session checkpointing, the remaining task/history
+and switch acceptance matrices, actual API/agent deployment, semantic review and
+base comparison remain pending. The MCP adapter requires its explicitly
+documented Shem-owned server contract; generic MCP tools, Work and Cursor do not
+gain an unattended delegation API through discovery.

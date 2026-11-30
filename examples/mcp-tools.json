@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "state_dir": "/private/shem-state",
+  "host": {
+    "transport": "cli",
+    "root": "/vendor/chelm-host",
+    "runtime": "/private/golem-runtime",
+    "chelm_version": "1.4.0",
+    "harness_version": "0.14.0"
+  },
+  "inference": {
+    "kind": "openai",
+    "base_url": "https://your-gateway.example/api/mli/v1",
+    "key_env": "SHEM_API_KEY",
+    "model": "your-model",
+    "stream": false,
+    "mode": "structured_text"
+  },
+  "executor": {
+    "id": "shem-candidate",
+    "kind": "agent",
+    "model": "unknown (requested model recorded separately)",
+    "host": "configured-cognizer"
+  },
+  "queues": [
+    "memory",
+    "cognitive"
+  ],
+  "limits": {
+    "rounds": 8,
+    "tool_calls": 90,
+    "context_bytes": 1048576,
+    "output_bytes": 262144,
+    "elapsed_ms": 300000,
+    "request_ms": 30000,
+    "max_output_tokens": 4096,
+    "max_total_tokens": 500000,
+    "repairs": 1,
+    "cycles": 10,
+    "interval_ms": 30000
+  },
+  "external_tools": [
+    {
+      "id": "reference",
+      "endpoint": {
+        "transport": "http",
+        "url": "https://your-read-service.example/mcp",
+        "token_env": "SHEM_READ_TOKEN",
+        "server_name": "your-reviewed-read-service",
+        "server_version": "your-pinned-version"
+      },
+      "queues": [
+        "cognitive"
+      ],
+      "disclosure": "assignment-content",
+      "tools": [
+        {
+          "name": "lookup",
+          "input_schema_sha256": "10798ac8d2df2a3150d204e10be2e4fb12cc89650fb68e3a6d3b4b38e1914e26"
+        }
+      ],
+      "max_input_bytes": 4096,
+      "max_output_bytes": 16384
+    }
+  ]
+}

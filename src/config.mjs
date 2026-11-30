@@ -3,8 +3,12 @@ import path from "node:path";
 import Ajv from "ajv";
 import formats from "ajv-formats";
 import { requireThat, parse, identity } from "./util.mjs";
-const ajv = new Ajv({ allErrors: true, strict: false });
-formats(ajv);
+function validatorEngine() {
+  const engine = new Ajv({ allErrors: true, strict: false });
+  formats(engine);
+  return engine;
+}
+const ajv = validatorEngine();
 export const schema = JSON.parse(
   fs.readFileSync(new URL("../schemas/config.schema.json", import.meta.url)),
 );
@@ -47,6 +51,59 @@ export function loadConfig(file) {
       "url_credentials_forbidden",
     );
   }
+  const peers = [
+    ...(config.inference.kind === "mcp" ? [config.inference.endpoint] : []),
+    ...(config.external_tools ?? []).map((t) => t.endpoint),
+  ];
+  const reservedEndpoints = new Set(
+    [config.host.url, config.inference.base_url]
+      .filter(Boolean)
+      .map((url) => new URL(url).href),
+  );
+  const credentials = new Set(
+    [config.host.token_env, config.inference.key_env].filter(Boolean),
+  );
+  const ids = new Set();
+  const agentCredential = config.inference.endpoint?.token_env;
+  for (const server of config.external_tools ?? []) {
+    requireThat(!ids.has(server.id), "duplicate_external_server");
+    ids.add(server.id);
+    requireThat(
+      new Set(server.tools.map((t) => t.name)).size === server.tools.length,
+      "duplicate_external_tool",
+    );
+    requireThat(
+      !agentCredential ||
+        (server.endpoint.token_env !== agentCredential &&
+          !(server.endpoint.env_names ?? []).includes(agentCredential)),
+      "mcp_agent_credential_forbidden",
+    );
+  }
+  for (const peer of peers) {
+    if (peer.transport === "http") {
+      const u = new URL(peer.url);
+      requireThat(
+        u.protocol === "https:" ||
+          (u.protocol === "http:" &&
+            ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)),
+        "https_required",
+      );
+      requireThat(
+        !u.username && !u.password && !u.search && !u.hash,
+        "url_credentials_forbidden",
+      );
+      requireThat(
+        !reservedEndpoints.has(u.href),
+        "mcp_endpoint_roles_conflict",
+      );
+      reservedEndpoints.add(u.href);
+    }
+    requireThat(
+      !credentials.has(peer.token_env) &&
+        !(peer.env_names ?? []).some((k) => credentials.has(k)),
+      "mcp_owner_credential_forbidden",
+    );
+  }
   return config;
 }
 export function scopeOf(config) {
@@ -55,8 +112,9 @@ export function scopeOf(config) {
     executor: config.executor,
     inference: config.inference,
     limits: config.limits,
+    ...(config.external_tools ? { external_tools: config.external_tools } : {}),
   });
 }
-export function compile(schema) {
-  return ajv.compile(schema);
+export function compile(schema, isolated = false) {
+  return (isolated ? validatorEngine() : ajv).compile(schema);
 }

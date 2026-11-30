@@ -11,7 +11,10 @@ Config {
   host errors: missing/unrecognized error codes become host_refused; no raw body leakage;
   secrets: environment references only; never include credential values in model input,
     state, reports or error text; child environment contains only configured names;
-  explicit inference: openai compatible chat/completions OR configured process;
+  explicit inference: openai compatible chat/completions OR configured process OR explicit MCP agent;
+  separate MCP endpoints: pinned server name/version; HTTPS except loopback;
+    forbid endpoint-role reuse and host/API/agent credential variables in tool servers;
+    include external-tool policy in invocation scope; duplicate server/tool aliases refuse;
   no provider fallback, subscription reuse or automatic external-agent discovery;
 }
 
@@ -52,6 +55,7 @@ HostBinding {
 
 InferenceAdapter {
   input: bounded messages, stable invocation/delegation ID, finite deadline;
+    process/agent deadline is at most the original cycle deadline and per-request budget;
   OpenAI: explicitly configured native_tools or structured_text; exactly one typed step;
     TLS verification is normal; never follow credential-bearing redirects;
     stream: incremental UTF-8 and SSE events, fragmented CRLF and function arguments;
@@ -64,7 +68,37 @@ InferenceAdapter {
     require same delegation_id/input_digest in JSON stdout; finite bytes/time;
     no automatic repeat after uncertain execution; kill owned process tree on timeout;
     explicit env allowlist; stderr discarded; no private deliberation requirement;
-  output: schemas/step.schema.json; read/final/stop, no mutation/action tool;
+  MCP agent: before claims, discover exact schemas/agent-tools.json plus server name/version;
+    describe must bind expected authenticated principal and shem-agent-v1;
+    require idempotent start, durable status, cancellation and delegation depth zero;
+    generic tool discovery cannot grant agent capability; no subscription/launch inference;
+    start once with stable schema1 delegation ID, messages digest, limits/deadline/step schema;
+    accept only schemas/agent-response.schema.json and exact principal/ID/digest echoes;
+    completed result uses same typed step/provenance pipeline; actual/unknown usage remains explicit;
+    running => status polling within original request deadline, no fresh start;
+    timeout/cancel => bounded cancel attempt for owned ID; acknowledgement is not undone cost;
+    restart => describe/status only, no automatic execution retry;
+    running/not_found/failed/cancelled stays unresolved; changed binding/schema/principal refuses;
+    configured server enforces durable identity/options/idempotency/depth, independently qualified;
+  output: schemas/step.schema.json; read/external_read/final/stop, no mutation/action tool;
+}
+
+ExternalTools {
+  default absent/empty => no connections and no capabilities;
+  configure distinct endpoint/credential, queues, reviewed exact tool/input-schema hashes,
+    explicit assignment-content disclosure, finite input/output byte budgets;
+    optional fixed_input binds instance/dataset selectors; differing model overrides refuse;
+    service credentials remain instance-scoped; fixed selectors are data, never secrets;
+  preflight before claims: pinned identity/schemas; bounded discovery; reject action annotations;
+    compile only reviewed schemas, each with its own identifier namespace;
+    require explicit reviewed read-only configuration plus readOnlyHint; hints alone grant nothing;
+    prohibit chelm_* and shem_agent_* tools; no recursive agents or autonomous actions;
+  catalog only current queue's configured names/input schemas; never system instructions;
+  external_read: persist frozen request, check queue/allowlist/schema/bytes before I/O;
+    count against common tool budget; read-only replay may return different external data;
+    plain text/structured JSON allowed; rich content and MCP task handles unsupported;
+    wrap response as untrusted user data, evidence_authority=untrusted_external_data;
+    no raw diagnostic leakage; no automatic intake, canonical citation or learning authority;
 }
 
 Invocation {
@@ -74,7 +108,12 @@ Invocation {
   save claim ID before claim; exact retry recovers same claim;
   phases: claim_pending -> loading -> reasoning -> inference_pending -> read_pending/reasoning/draft;
   read_pending resumes its frozen read ID before asking for another model decision;
-  inference_pending after restart => operator review; never rerun silently;
+  freeze inference message digest and token reservation before start;
+  inference_pending after restart => API/process operator review, explicit MCP describe/status only;
+    save recovered completed result even after elapsed expiry; do not reset budgets or publish new work;
+  inference_received persists typed response before applying decision/usage once;
+    atomically save next phase/transcript/usage; never ask model again for a retained decision;
+  cognitive final_pending saves output before its stable-ID host receipt read; no repeated inference;
   load only immutable bound guidance/protocol; untrusted payload never changes authority;
   begin host cognitive rounds, bounded reads and original-source inspection;
   independent finite rounds/tool calls/context/output/elapsed/token/repair budgets;

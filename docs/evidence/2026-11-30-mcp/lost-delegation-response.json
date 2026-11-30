@@ -1,0 +1,52 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8",
+  "input_digest": "8945a37f31d0d5b9ebbc5e668e222367f73389b309a9f2fe638708a262860237",
+  "input": [
+    {
+      "role": "user",
+      "content": "Synthetic input"
+    }
+  ],
+  "result": {
+    "schema_version": 1,
+    "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8",
+    "input_digest": "8945a37f31d0d5b9ebbc5e668e222367f73389b309a9f2fe638708a262860237",
+    "principal": "synthetic-worker",
+    "status": "completed",
+    "result": {
+      "step": {
+        "type": "stop",
+        "reason": "budget"
+      },
+      "model": {
+        "requested": null,
+        "observed": null,
+        "configuration": "Synthetic scripted MCP fixture; no language model used",
+        "cost": null
+      },
+      "usage": null
+    }
+  },
+  "calls": [
+    {
+      "name": "shem_agent_describe",
+      "delegation_id": null
+    },
+    {
+      "name": "shem_agent_start",
+      "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8"
+    },
+    {
+      "name": "shem_agent_describe",
+      "delegation_id": null
+    },
+    {
+      "name": "shem_agent_status",
+      "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8"
+    }
+  ],
+  "starts": 1,
+  "recovery_starts": 0
+}

@@ -10,6 +10,7 @@ import {
   ShemError,
 } from "./util.mjs";
 import { compile } from "./config.mjs";
+import { McpDelegation } from "./delegation.mjs";
 export const stepSchema = JSON.parse(
   fs.readFileSync(new URL("../schemas/step.schema.json", import.meta.url)),
 );
@@ -22,22 +23,47 @@ export class InferenceAdapter {
   constructor(config, limits) {
     this.config = config;
     this.limits = limits;
+    if (config.kind === "mcp") this.agent = new McpDelegation(config, limits);
   }
-  ready() {
+  async ready(signal) {
     requireThat(
       !this.config.key_env || process.env[this.config.key_env],
       "inference_credential_missing",
     );
+    if (this.agent) await this.agent.ready(signal);
     return true;
   }
-  async next(messages, requestId, signal) {
+  normalizeDelegation(response) {
+    return { ...response, step: checkStep(response.step) };
+  }
+  async reconcile(messages, requestId, signal) {
+    requireThat(
+      this.agent,
+      "inference_outcome_unknown_operator_review_required",
+    );
+    return this.normalizeDelegation(
+      await this.agent.reconcile(messages, requestId, signal),
+    );
+  }
+  async close() {
+    await this.agent?.close();
+  }
+  async next(messages, requestId, signal, deadline) {
     const c = this.config;
     requireThat(
       bytes(messages) <= this.limits.context_bytes,
       "model_context_budget",
     );
-    const timeout = AbortSignal.timeout(this.limits.request_ms),
+    const until = Math.min(
+      deadline ?? Infinity,
+      Date.now() + this.limits.request_ms,
+    );
+    const timeout = AbortSignal.timeout(Math.max(1, until - Date.now())),
       combined = signal ? AbortSignal.any([signal, timeout]) : timeout;
+    if (this.agent)
+      return this.normalizeDelegation(
+        await this.agent.next(messages, requestId, stepSchema, combined, until),
+      );
     if (c.kind === "process") {
       const env = Object.fromEntries(
         (c.env_names ?? [])
@@ -48,7 +74,7 @@ export class InferenceAdapter {
         schema_version: 1,
         delegation_id: requestId,
         input_digest: identity(messages),
-        deadline: new Date(Date.now() + this.limits.request_ms).toISOString(),
+        deadline: new Date(until).toISOString(),
         limits: this.limits,
         step_schema: stepSchema,
         messages,

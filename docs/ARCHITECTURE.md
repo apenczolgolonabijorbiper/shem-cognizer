@@ -10,7 +10,8 @@ objects. No owner runtime needs a Shem process for other agents to use Chelm.
 | Chelm | Authentication, routing eligibility, assignment identity, immutable snapshots, leases, staging, validation, receipts and canonical publication |
 | HostBinding | Explicit CLI/stdio/HTTP aliases, preflight/version/schema checks, bounded reads and uploads; no memory semantics |
 | Driver | Bounded inference/retrieval, issued-slot drafts, host validation/publication, frozen recovery identities |
-| InferenceAdapter | Configured compatible API or noninteractive process, typed decisions, deadline/cancellation and truthful provenance |
+| InferenceAdapter | Configured compatible API, noninteractive process or explicit MCP agent, typed decisions, deadline/cancellation and truthful provenance |
+| ExternalTools | Queue-scoped reviewed read allowlists, pinned schemas and bounded untrusted external data; separate endpoints/credentials |
 | StateStore | Private invocation recovery and retained completion evidence; no replacement canonical store |
 | Application/operator | Intake, domain guidance, learning authorization, selection, supervision and external actions |
 
@@ -35,10 +36,18 @@ only the agent credentials that process requires. Independent Work/Cursor agents
 continue connecting directly to Chelm; their subscriptions/launch interfaces are
 not inferred to support unattended delegation.
 
-Private state is scoped by endpoint, executor, inference configuration and limits.
+An optional [MCP agent binding](MCP_ADAPTERS.md) requires the explicit Shem-owned
+start/status/cancel contract and authenticated principal. Generic tool servers
+cannot become agents. Separate external MCP reads require reviewed read-only
+allowlists and explicit assignment-data disclosure; they receive no host authority.
+
+Private state is scoped by endpoint, executor, inference/external-tool configuration and limits.
 Persisted phases freeze claims, invocation IDs, exact candidate revisions,
 submission IDs and digest before external ambiguity. A committed host receipt is
-terminal; unknown inference stays blocked for operator review. A validation pass,
+terminal; unknown API/process inference stays blocked for operator review. An
+explicit MCP agent can recover its original completed result by status only.
+Returned decisions and final receipt reads have durable intermediate phases, so
+restart need not repeat inference after a received result. A validation pass,
 answer receipt, learning publication, semantic verdict and durable session save
 are distinct facts. Optional portable local sessions are not bound by this candidate.
 

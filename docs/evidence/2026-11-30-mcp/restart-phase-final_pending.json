@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "boundary": "phase:final_pending",
+  "before": {
+    "phase": "final_pending",
+    "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
+    "inference_id": "a634cbed-20c6-47f3-8424-58cfad8ef71d",
+    "submission": null
+  },
+  "result": {
+    "schema_version": 1,
+    "invocation_id": "4ca787b9-6029-4ed2-82ac-3862da378abc",
+    "state": "committed",
+    "queue": "cognitive",
+    "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
+    "receipt": {
+      "ok": true,
+      "messages": [],
+      "status": "committed",
+      "task_state": "needs_input",
+      "task_id": "bea62e94-e9b9-46f5-9a89-6517c6fd431a",
+      "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
+      "attempt": 1,
+      "task_revision": 1,
+      "submission_id": "3c6dd3e5-fb7d-4e7c-9c13-6ae6d7081518",
+      "candidate_digest": "e711f4147bc93346dc4e311b8e3c66b16bce4c15ed0896d388b56a203c16435e",
+      "binding": {
+        "instance_id": "853096d2-018c-4352-8d33-3f24927a61d1",
+        "snapshot_id": "526a4c13a34edf2a80146ef739fc806e394ebc03",
+        "guidance_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3"
+      },
+      "published_at": "2026-11-30T01:23:28.015Z"
+    },
+    "validation": {
+      "candidate_digest": "e711f4147bc93346dc4e311b8e3c66b16bce4c15ed0896d388b56a203c16435e",
+      "warnings": [],
+      "warning_summary": null
+    },
+    "semantic_review": null,
+    "durable_checkpoint": null,
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Synthetic scripted MCP fixture; no language model used",
+      "cost": null
+    },
+    "usage": {
+      "last_call": null,
+      "total_tokens": null,
+      "reserved_or_observed_tokens": 83905,
+      "exact": false
+    },
+    "error": null
+  },
+  "resumed_submits": 1,
+  "start_ids": [
+    "79481f2a-643a-431d-985f-70e620b07a81",
+    "a634cbed-20c6-47f3-8424-58cfad8ef71d"
+  ],
+  "duplicate_start_ids": false,
+  "supervisor_cleared_owned_dead_child_lock": true
+}

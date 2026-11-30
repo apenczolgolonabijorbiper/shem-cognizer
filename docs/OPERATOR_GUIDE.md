@@ -40,11 +40,17 @@ process does not imply an owned host assignment has been abandoned.
 Use `status` after interruption. `resume` reconciles a frozen submission before
 any further inference; a recovered committed receipt is terminal even after the
 local deadline. Do not change config/model/endpoint/scope to recover old work.
-Unknown inference/delegation stays blocked: inspect provider/agent state and costs,
+Unknown API/process inference stays blocked: inspect provider/agent state and costs,
 then abandon the host assignment if safe. This candidate has no automatic inference
 replay override. A stopped invocation retains its lease until explicitly abandoned. Nonempty host
 validation warnings stop publication for operator review; there is no automatic
 warning-approval override in this candidate.
+
+An explicitly configured MCP agent can reconcile a completed delegation through
+its original ID/digest/status without starting another inference. See
+[MCP bindings, read-tool policy and restart states](MCP_ADAPTERS.md). Received
+decisions are saved before use, so restart consumes them once. Unknown outcomes
+never authorize a changed invocation, larger budget or automatic fallback.
 
 Each state directory allows one writer. After a crash, writer.lock may remain.
 Verify the original process and its children have exited before removing that
@@ -107,6 +113,11 @@ it is not a claim that a particular commercial CLI accepts these flags or payloa
 The result echoes delegation_id/input_digest and returns a typed step. No generic
 Work/Cursor launch API or subscription reuse is provided. Independent agents may
 instead use the base workflow and connect to Chelm directly.
+
+The optional MCP adapter requires the exact Shem-owned delegation contract;
+[MCP_ADAPTERS.md](MCP_ADAPTERS.md) describes the server obligations and examples.
+Generic tool servers cannot be used as agents. Reviewed external read tools have
+their own explicit queue/schema/disclosure policy and separate credentials.
 
 On Windows use actual absolute Windows paths with JSON-escaped backslashes and
 `node.exe` as the explicit executable. Run the colocated CLI outside IIS requests,

@@ -1,0 +1,72 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "boundary": "after:submit",
+  "before": {
+    "phase": "submit_pending",
+    "work_id": "74ef9a06-4059-4273-ae22-4f00be539b32",
+    "inference_id": "8a17a302-b2ae-4c5a-96b1-593030d7c2c6",
+    "submission": {
+      "work_id": "74ef9a06-4059-4273-ae22-4f00be539b32",
+      "attempt": 1,
+      "outputs": [
+        {
+          "slot_id": "893b121f-0aa2-44f8-8975-d78d8ca3b13c",
+          "revision": 1
+        }
+      ],
+      "candidate_digest": "0c66371abcfb74df0c016aa41a6af0c107bce858ba5cab0f0431e345b612ee4b",
+      "submission_id": "7cbbacf3-1bb2-40ad-9857-5d9a5117c75f"
+    }
+  },
+  "result": {
+    "schema_version": 1,
+    "invocation_id": "bc9e5d96-f305-4e75-8108-5f69cc846004",
+    "state": "committed",
+    "queue": "memory",
+    "work_id": "74ef9a06-4059-4273-ae22-4f00be539b32",
+    "receipt": {
+      "status": "committed",
+      "id": "fixture-5af524a6-de80-4338-8a33-f5c824d7f458",
+      "provider_version": 1,
+      "run_id": "5af524a6-de80-4338-8a33-f5c824d7f458",
+      "attempt_id": "5cefd1bc-31dc-490f-928d-474630257fe0",
+      "base_snapshot": "0661cf39f31f0b8c6f117975e02a7fd373fa2021",
+      "policy_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3",
+      "change_digest": "fe79a52f7ca04555d6b89a3b27755b9e0a6100662787c9f2b543282c6c7bbc4f",
+      "candidate_digest": "519a88bc148a6a983882f8e77e7d7fb4fbd796afa1aab2262090f95487422bff",
+      "published_at": "2026-11-30T01:23:47.093Z",
+      "verification_id": "5cefd1bc-31dc-490f-928d-474630257fe0"
+    },
+    "validation": {
+      "candidate_digest": "0c66371abcfb74df0c016aa41a6af0c107bce858ba5cab0f0431e345b612ee4b",
+      "warnings": [],
+      "warning_summary": {
+        "total": 0,
+        "truncated": false
+      }
+    },
+    "semantic_review": null,
+    "durable_checkpoint": null,
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Synthetic scripted MCP fixture; no language model used",
+      "cost": null
+    },
+    "usage": {
+      "last_call": null,
+      "total_tokens": null,
+      "reserved_or_observed_tokens": 105152,
+      "exact": false
+    },
+    "error": null
+  },
+  "resumed_submits": 0,
+  "start_ids": [
+    "e626a3b5-dddd-451f-af2e-fb8059f3a1aa",
+    "8a17a302-b2ae-4c5a-96b1-593030d7c2c6"
+  ],
+  "duplicate_start_ids": false,
+  "supervisor_cleared_owned_dead_child_lock": true
+}
