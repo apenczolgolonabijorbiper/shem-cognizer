@@ -40,3 +40,16 @@ Chelm 1.4.1 does not approve latest Harness 0.16.0. The candidate keeps its test
 pair. All release gates remain false, including actual API/model, actual agent,
 separate semantic review and base comparison. No release or reference promotion
 is claimed. Remaining #1 work is still listed in `docs/IMPLEMENTATION_STATUS.md`.
+
+The 78-case implementation at commit `7455ddf` also passed all hosted jobs on
+Linux / Node 22.12 and 24, macOS / Node 24 and Windows / Node 24 in
+[run 46335361119](https://github.com/apenczolgolonabijorbiper/shem-cognizer/actions/runs/46335361119).
+An earlier Windows run had two intermittent config-2 transport failures. A
+same-process warmed HTTP client/server reproduces `ECONNRESET` after a 6.1-second
+synchronous gap (`keepalive-reproduction.json` retains source and observed result).
+The competing-worker fixture now performs its artifact/stage/validate/submit
+operations over authenticated HTTP, avoiding direct synchronous backend work
+between the client's requests. Both integration/lost-handoff paths still require
+the real host handoff and receipt; no test retry is added. The focused six-case
+follow-up passes without skips (`config2-http-followup.tap`). Runtime sources and
+production timeouts/recovery behavior are unchanged by this fixture correction.

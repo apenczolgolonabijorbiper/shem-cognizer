@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-11-30",
+  "synthetic": true,
+  "no_language_model_used": true,
+  "node": "v24.22.3",
+  "platform": "linux",
+  "server_keep_alive_timeout_ms": 5000,
+  "warmup_requests": 3,
+  "warmup_yield_ms": 1,
+  "synchronous_gap_ms": 6100,
+  "observed_after_gap": {
+    "code": "ECONNRESET",
+    "message": "read ECONNRESET"
+  },
+  "mechanism": "A warmed same-process loopback client and server cannot process expired idle timers during synchronous backend work. The next POST can race socket expiry. Both competing workers now perform artifact/stage/validate/submit through actual HTTP.",
+  "source": "import http from 'node:http';\nimport {setTimeout as delay} from 'node:timers/promises';\nconst s=http.createServer((req,res)=>{req.resume();req.on('end',()=>res.end('ok'));});\ns.keepAliveTimeout=5000;\nawait new Promise(r=>s.listen(0,'127.0.0.1',r));\nconst url=`http://127.0.0.1:${s.address().port}`;\nfor(let i=0;i<3;i++){await (await fetch(url,{method:'POST',body:'fixture'})).text();await delay(1);}\nAtomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,6100);\ntry { console.log({after_block:await (await fetch(url,{method:'POST',body:'fixture'})).text()}); }\ncatch(e){console.log({after_block:'refused',code:e.cause?.code,cause:e.cause?.message});}\ns.closeAllConnections();await new Promise(r=>s.close(r));\n"
+}
