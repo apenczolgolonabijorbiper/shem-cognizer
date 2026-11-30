@@ -37,7 +37,9 @@
         "committed",
         "no-work",
         "stopped",
-        "abandoned"
+        "abandoned",
+        "inference_received",
+        "final_pending"
       ]
     },
     "deadline": {

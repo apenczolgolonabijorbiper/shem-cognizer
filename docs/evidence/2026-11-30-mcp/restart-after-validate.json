@@ -1,0 +1,64 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "boundary": "after:validate",
+  "before": {
+    "phase": "draft",
+    "work_id": "c8f33aa3-b40c-48ce-b3b8-a8af16bf5cf8",
+    "inference_id": "e980bad8-6ebd-46ec-af7e-fa5d292132f0",
+    "submission": null
+  },
+  "result": {
+    "schema_version": 1,
+    "invocation_id": "cbe874a4-073e-4c5f-8eda-c35e59891092",
+    "state": "committed",
+    "queue": "memory",
+    "work_id": "c8f33aa3-b40c-48ce-b3b8-a8af16bf5cf8",
+    "receipt": {
+      "ok": true,
+      "messages": [],
+      "status": "committed",
+      "id": "fixture-2d047280-ca43-485e-99f9-33120fa72bcd",
+      "provider_version": 1,
+      "run_id": "2d047280-ca43-485e-99f9-33120fa72bcd",
+      "attempt_id": "20dba7be-4d0c-454a-989a-4cdcde2d3961",
+      "base_snapshot": "fdd2fde7caa9103a58132131b9ab45623daa3995",
+      "policy_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3",
+      "change_digest": "ec3b5c254c0956abd5cd4d577b6c22267b349aec643d446332cbd35979237e6c",
+      "candidate_digest": "1d769807e88ae9c3a134bf19177ead38ce4494db27d16c71b8c3b75e0399cb3f",
+      "published_at": "2026-11-30T01:29:21.702Z",
+      "verification_id": "20dba7be-4d0c-454a-989a-4cdcde2d3961",
+      "snapshot_id": "78dc3838ce65deca1a2fbd703f0b6e7fa0ea49d9"
+    },
+    "validation": {
+      "candidate_digest": "bb3f9ecd29df9acbc03b68b835f75c17a40ae1400f4efd84722b247723cf5b62",
+      "warnings": [],
+      "warning_summary": {
+        "total": 0,
+        "truncated": false
+      }
+    },
+    "semantic_review": null,
+    "durable_checkpoint": null,
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Synthetic scripted MCP fixture; no language model used",
+      "cost": null
+    },
+    "usage": {
+      "last_call": null,
+      "total_tokens": null,
+      "reserved_or_observed_tokens": 105152,
+      "exact": false
+    },
+    "error": null
+  },
+  "resumed_submits": 1,
+  "start_ids": [
+    "6811c2b2-5782-4af8-815e-f68e8f000b79",
+    "e980bad8-6ebd-46ec-af7e-fa5d292132f0"
+  ],
+  "duplicate_start_ids": false,
+  "supervisor_cleared_owned_dead_child_lock": true
+}

@@ -1,0 +1,478 @@
+TAP version 13
+# Subtest: published pair cli / process: observation and grounded cognitive receipt
+ok 1 - published pair cli / process: observation and grounded cognitive receipt
+  ---
+  duration_ms: 12291.952476
+  type: 'test'
+  ...
+# Subtest: published pair cli / structured_text: observation and grounded cognitive receipt
+ok 2 - published pair cli / structured_text: observation and grounded cognitive receipt
+  ---
+  duration_ms: 11214.76501
+  type: 'test'
+  ...
+# Subtest: published pair cli / native_tools: observation and grounded cognitive receipt
+ok 3 - published pair cli / native_tools: observation and grounded cognitive receipt
+  ---
+  duration_ms: 10781.644561
+  type: 'test'
+  ...
+# Subtest: published pair stdio / process: observation and grounded cognitive receipt
+ok 4 - published pair stdio / process: observation and grounded cognitive receipt
+  ---
+  duration_ms: 5019.188979
+  type: 'test'
+  ...
+# Subtest: published pair stdio / structured_text: observation and grounded cognitive receipt
+ok 5 - published pair stdio / structured_text: observation and grounded cognitive receipt
+  ---
+  duration_ms: 5059.843791
+  type: 'test'
+  ...
+# Subtest: published pair stdio / native_tools: observation and grounded cognitive receipt
+ok 6 - published pair stdio / native_tools: observation and grounded cognitive receipt
+  ---
+  duration_ms: 4700.39792
+  type: 'test'
+  ...
+# Subtest: empty inbox question needs_input independently from observation leases
+ok 7 - empty inbox question needs_input independently from observation leases
+  ---
+  duration_ms: 5849.069363
+  type: 'test'
+  ...
+# Subtest: published pair HTTP MCP / process: scoped routing, source processing and result receipt
+ok 8 - published pair HTTP MCP / process: scoped routing, source processing and result receipt
+  ---
+  duration_ms: 5369.311006
+  type: 'test'
+  ...
+# Subtest: published pair HTTP MCP / native_tools: scoped routing, source processing and result receipt
+ok 9 - published pair HTTP MCP / native_tools: scoped routing, source processing and result receipt
+  ---
+  duration_ms: 4780.933497
+  type: 'test'
+  ...
+# Subtest: published pair HTTP MCP / response_loss: scoped routing, source processing and result receipt
+ok 10 - published pair HTTP MCP / response_loss: scoped routing, source processing and result receipt
+  ---
+  duration_ms: 5418.177063
+  type: 'test'
+  ...
+# Subtest: provider renewal requires a reviewed rebase and new staged revision
+ok 11 - provider renewal requires a reviewed rebase and new staged revision
+  ---
+  duration_ms: 6231.209869
+  type: 'test'
+  ...
+# Subtest: host validation rejects a fabricated source quotation; no completion is invented
+ok 12 - host validation rejects a fabricated source quotation; no completion is invented
+  ---
+  duration_ms: 5016.470738
+  type: 'test'
+  ...
+# Subtest: legacy adapter requires explicit HTTP selection; provider slot mapping stays separate
+ok 13 - legacy adapter requires explicit HTTP selection; provider slot mapping stays separate
+  ---
+  duration_ms: 5.812151
+  type: 'test'
+  ...
+# Subtest: legacy complete files preserve JSON/text types and forbid provider/ledger and unissued integration outputs
+ok 14 - legacy complete files preserve JSON/text types and forbid provider/ledger and unissued integration outputs
+  ---
+  duration_ms: 0.560041
+  type: 'test'
+  ...
+# Subtest: unknown legacy submission cannot retry from host status unknown
+ok 15 - unknown legacy submission cannot retry from host status unknown
+  ---
+  duration_ms: 3.558057
+  type: 'test'
+  ...
+# Subtest: unknown legacy submission cannot retry from host status expired
+ok 16 - unknown legacy submission cannot retry from host status expired
+  ---
+  duration_ms: 0.691666
+  type: 'test'
+  ...
+# Subtest: unknown legacy submission cannot retry from host status cancelled
+ok 17 - unknown legacy submission cannot retry from host status cancelled
+  ---
+  duration_ms: 0.956208
+  type: 'test'
+  ...
+# Subtest: lost integration handoff is reconciled before expired local budget; old submission is never retried
+ok 18 - lost integration handoff is reconciled before expired local budget; old submission is never retried
+  ---
+  duration_ms: 2.411356
+  type: 'test'
+  ...
+# Subtest: an already committed integration discovered after response loss needs no new inference
+ok 19 - an already committed integration discovered after response loss needs no new inference
+  ---
+  duration_ms: 1.145599
+  type: 'test'
+  ...
+# Subtest: MCP errors retain only a valid structured refusal code, never the server message
+ok 20 - MCP errors retain only a valid structured refusal code, never the server message
+  ---
+  duration_ms: 0.744064
+  type: 'test'
+  ...
+# Subtest: config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records
+ok 21 - config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records
+  ---
+  duration_ms: 7328.724594
+  type: 'test'
+  ...
+# Subtest: config-2 moved HEAD requires bounded integration review
+ok 22 - config-2 moved HEAD requires bounded integration review
+  ---
+  duration_ms: 7070.636008
+  type: 'test'
+  ...
+# Subtest: config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt
+ok 23 - config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt
+  ---
+  duration_ms: 6913.848981
+  type: 'test'
+  ...
+# Subtest: config-2 policy change stops the old draft without automatic inference repair
+ok 24 - config-2 policy change stops the old draft without automatic inference repair
+  ---
+  duration_ms: 2533.933287
+  type: 'test'
+  ...
+# Subtest: config-2 source change stops the old draft without automatic inference repair
+ok 25 - config-2 source change stops the old draft without automatic inference repair
+  ---
+  duration_ms: 2555.215445
+  type: 'test'
+  ...
+# Subtest: config-2 lost committed response recovers the actual receipt without resubmission
+ok 26 - config-2 lost committed response recovers the actual receipt without resubmission
+  ---
+  duration_ms: 3342.50773
+  type: 'test'
+  ...
+# Subtest: reviewed schemas use independent namespaces across MCP services
+ok 27 - reviewed schemas use independent namespaces across MCP services
+  ---
+  duration_ms: 46.653872
+  type: 'test'
+  ...
+# Subtest: explicit MCP delegation stdio validates a bounded typed decision
+ok 28 - explicit MCP delegation stdio validates a bounded typed decision
+  ---
+  duration_ms: 462.217087
+  type: 'test'
+  ...
+# Subtest: explicit MCP delegation http validates a bounded typed decision
+ok 29 - explicit MCP delegation http validates a bounded typed decision
+  ---
+  duration_ms: 156.225438
+  type: 'test'
+  ...
+# Subtest: delegation refuses noAgent before any start
+ok 30 - delegation refuses noAgent before any start
+  ---
+  duration_ms: 21.212694
+  type: 'test'
+  ...
+# Subtest: delegation refuses schemaDrift before any start
+ok 31 - delegation refuses schemaDrift before any start
+  ---
+  duration_ms: 24.071265
+  type: 'test'
+  ...
+# Subtest: delegation refuses noCancel before any start
+ok 32 - delegation refuses noCancel before any start
+  ---
+  duration_ms: 45.762328
+  type: 'test'
+  ...
+# Subtest: delegation refuses principal before any start
+ok 33 - delegation refuses principal before any start
+  ---
+  duration_ms: 53.587265
+  type: 'test'
+  ...
+# Subtest: MCP lost response reconciles the original completed delegation; no second start
+ok 34 - MCP lost response reconciles the original completed delegation; no second start
+  ---
+  duration_ms: 101.064968
+  type: 'test'
+  ...
+# Subtest: MCP unknown ID and foreign result stay unresolved without starting work
+ok 35 - MCP unknown ID and foreign result stay unresolved without starting work
+  ---
+  duration_ms: 44.128736
+  type: 'test'
+  ...
+# Subtest: MCP completed result rejects delegation_binding_mismatch
+ok 36 - MCP completed result rejects delegation_binding_mismatch
+  ---
+  duration_ms: 53.911406
+  type: 'test'
+  ...
+# Subtest: MCP completed result rejects invalid_delegation_response
+ok 37 - MCP completed result rejects invalid_delegation_response
+  ---
+  duration_ms: 39.426471
+  type: 'test'
+  ...
+# Subtest: MCP completed result rejects invalid_inference_step
+ok 38 - MCP completed result rejects invalid_inference_step
+  ---
+  duration_ms: 41.951296
+  type: 'test'
+  ...
+# Subtest: MCP running delegation times out and cancels only its stable owned ID
+ok 39 - MCP running delegation times out and cancels only its stable owned ID
+  ---
+  duration_ms: 1579.345832
+  type: 'test'
+  ...
+# Subtest: delegated server receives the original cycle deadline without a new request budget
+ok 40 - delegated server receives the original cycle deadline without a new request budget
+  ---
+  duration_ms: 44.718765
+  type: 'test'
+  ...
+# Subtest: external MCP allowlist enforces queue, tool, schema, bounds and data-only results
+ok 41 - external MCP allowlist enforces queue, tool, schema, bounds and data-only results
+  ---
+  duration_ms: 23.959189
+  type: 'test'
+  ...
+# Subtest: external MCP refuses action without exposing server text
+ok 42 - external MCP refuses action without exposing server text
+  ---
+  duration_ms: 17.469512
+  type: 'test'
+  ...
+# Subtest: external MCP refuses large without exposing server text
+ok 43 - external MCP refuses large without exposing server text
+  ---
+  duration_ms: 18.625737
+  type: 'test'
+  ...
+# Subtest: external MCP refuses toolError without exposing server text
+ok 44 - external MCP refuses toolError without exposing server text
+  ---
+  duration_ms: 23.190529
+  type: 'test'
+  ...
+# Subtest: external tools accept ordinary text content and refuse changed reviewed schemas
+ok 45 - external tools accept ordinary text content and refuse changed reviewed schemas
+  ---
+  duration_ms: 19.737306
+  type: 'test'
+  ...
+# Subtest: an empty allowlist never connects to a server or grants action access
+ok 46 - an empty allowlist never connects to a server or grants action access
+  ---
+  duration_ms: 0.256541
+  type: 'test'
+  ...
+# Subtest: external instance selectors are operator-bound and cannot be replaced by model arguments
+ok 47 - external instance selectors are operator-bound and cannot be replaced by model arguments
+  ---
+  duration_ms: 19.676155
+  type: 'test'
+  ...
+# Subtest: MCP configuration rejects credential inheritance, duplicate IDs and non-TLS endpoints
+ok 48 - MCP configuration rejects credential inheritance, duplicate IDs and non-TLS endpoints
+  ---
+  duration_ms: 5.565726
+  type: 'test'
+  ...
+# Subtest: driver restart reconciles completed MCP output and consumes reserved usage once
+ok 49 - driver restart reconciles completed MCP output and consumes reserved usage once
+  ---
+  duration_ms: 1.951345
+  type: 'test'
+  ...
+# Subtest: saved inference result survives restart without querying agent or host
+ok 50 - saved inference result survives restart without querying agent or host
+  ---
+  duration_ms: 0.846937
+  type: 'test'
+  ...
+# Subtest: expired cycle may recover delegation evidence but cannot publish or renew budgets
+ok 51 - expired cycle may recover delegation evidence but cannot publish or renew budgets
+  ---
+  duration_ms: 1.026743
+  type: 'test'
+  ...
+# Subtest: an unresolved or unconsumed inference reports pending cost instead of exact zero
+ok 52 - an unresolved or unconsumed inference reports pending cost instead of exact zero
+  ---
+  duration_ms: 0.792556
+  type: 'test'
+  ...
+# Subtest: external read decisions consume the common tool budget and remain untrusted user data
+ok 53 - external read decisions consume the common tool budget and remain untrusted user data
+  ---
+  duration_ms: 1.321891
+  type: 'test'
+  ...
+# Subtest: scripted MCP agent uses actual published host validation for observation and cognitive result
+ok 54 - scripted MCP agent uses actual published host validation for observation and cognitive result
+  ---
+  duration_ms: 12129.335241
+  type: 'test'
+  ...
+# Subtest: source/specification/fixture inventory and hashes match
+ok 55 - source/specification/fixture inventory and hashes match
+  ---
+  duration_ms: 12.189591
+  type: 'test'
+  ...
+# Subtest: source, spec and fixture tampering each fail closed
+ok 56 - source, spec and fixture tampering each fail closed
+  ---
+  duration_ms: 28.48388
+  type: 'test'
+  ...
+# Subtest: actual child termination at phase:inference_pending preserves identities and avoids duplicate cognition/publication
+ok 57 - actual child termination at phase:inference_pending preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 5660.755671
+  type: 'test'
+  ...
+# Subtest: actual child termination at phase:inference_received preserves identities and avoids duplicate cognition/publication
+ok 58 - actual child termination at phase:inference_received preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 6808.653777
+  type: 'test'
+  ...
+# Subtest: actual child termination at phase:read_pending preserves identities and avoids duplicate cognition/publication
+ok 59 - actual child termination at phase:read_pending preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 6499.509299
+  type: 'test'
+  ...
+# Subtest: actual child termination at phase:final_pending preserves identities and avoids duplicate cognition/publication
+ok 60 - actual child termination at phase:final_pending preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 7958.674314
+  type: 'test'
+  ...
+# Subtest: actual child termination at after:stage preserves identities and avoids duplicate cognition/publication
+ok 61 - actual child termination at after:stage preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 6438.763591
+  type: 'test'
+  ...
+# Subtest: actual child termination at after:validate preserves identities and avoids duplicate cognition/publication
+ok 62 - actual child termination at after:validate preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 6610.191456
+  type: 'test'
+  ...
+# Subtest: actual child termination at after:submit preserves identities and avoids duplicate cognition/publication
+ok 63 - actual child termination at after:submit preserves identities and avoids duplicate cognition/publication
+  ---
+  duration_ms: 6540.749411
+  type: 'test'
+  ...
+# Subtest: response loss after commit: restart recovers receipt without submit or inference
+ok 64 - response loss after commit: restart recovers receipt without submit or inference
+  ---
+  duration_ms: 5.49448
+  type: 'test'
+  ...
+# Subtest: unknown publication retries identical frozen identity, even after local deadline
+ok 65 - unknown publication retries identical frozen identity, even after local deadline
+  ---
+  duration_ms: 1.102175
+  type: 'test'
+  ...
+# Subtest: changed submission and unknown inference cannot silently replay
+ok 66 - changed submission and unknown inference cannot silently replay
+  ---
+  duration_ms: 1.509459
+  type: 'test'
+  ...
+# Subtest: private state locks competing writers and refuses a different endpoint scope
+ok 67 - private state locks competing writers and refuses a different endpoint scope
+  ---
+  duration_ms: 0.85616
+  type: 'test'
+  ...
+# Subtest: UTF-8 uploads preserve every scalar and exact byte offsets
+ok 68 - UTF-8 uploads preserve every scalar and exact byte offsets
+  ---
+  duration_ms: 31.670197
+  type: 'test'
+  ...
+# Subtest: config rejects secrets in URLs, unknown keys and unqualified pairs
+ok 69 - config rejects secrets in URLs, unknown keys and unqualified pairs
+  ---
+  duration_ms: 5.235426
+  type: 'test'
+  ...
+# Subtest: typed inference decisions reject action tools, malformed arguments and extra fields
+ok 70 - typed inference decisions reject action tools, malformed arguments and extra fields
+  ---
+  duration_ms: 0.927987
+  type: 'test'
+  ...
+# Subtest: HTTP errors never disclose provider bodies or credentials
+ok 71 - HTTP errors never disclose provider bodies or credentials
+  ---
+  duration_ms: 27.967049
+  type: 'test'
+  ...
+# Subtest: stream fragments, CRLF boundaries and Unicode are parsed; missing DONE is unknown
+ok 72 - stream fragments, CRLF boundaries and Unicode are parsed; missing DONE is unknown
+  ---
+  duration_ms: 3.030615
+  type: 'test'
+  ...
+# Subtest: shell-free delegated process is bounded and cancellation is explicit
+ok 73 - shell-free delegated process is bounded and cancellation is explicit
+  ---
+  duration_ms: 112.436852
+  type: 'test'
+  ...
+# Subtest: unapproved pair refuses connection before claims
+ok 74 - unapproved pair refuses connection before claims
+  ---
+  duration_ms: 0.846616
+  type: 'test'
+  ...
+# Subtest: stopped work cannot be archived into a new claim
+ok 75 - stopped work cannot be archived into a new claim
+  ---
+  duration_ms: 1.393727
+  type: 'test'
+  ...
+# Subtest: persisted read recovery uses the original read identity before inference
+ok 76 - persisted read recovery uses the original read identity before inference
+  ---
+  duration_ms: 1.332998
+  type: 'test'
+  ...
+# Subtest: result bindings and action authority cannot be overridden by a read decision
+ok 77 - result bindings and action authority cannot be overridden by a read decision
+  ---
+  duration_ms: 8.367752
+  type: 'test'
+  ...
+# Subtest: a rotated token resolving to another principal cannot recover or claim under old identity
+ok 78 - a rotated token resolving to another principal cannot recover or claim under old identity
+  ---
+  duration_ms: 1.493745
+  type: 'test'
+  ...
+1..78
+# tests 78
+# suites 0
+# pass 78
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 82293.711058

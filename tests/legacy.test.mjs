@@ -184,17 +184,31 @@ for (const lost of [false, true])
         executor,
         max: 1,
       });
-      const { remoteCall } = await import(
-        pathToFileURL(path.join(owner.host.root, "lib/remote.mjs"))
-      );
       const { prepare } = await import(
         pathToFileURL(path.join(owner.host.root, "tests/remote-helpers.mjs"))
       );
-      const run = (name, args) =>
-        remoteCall(owner.host.runtime, "legacy-worker", name, args);
       let otherPublished = false,
         lostResponse = false;
       const original = binding.call.bind(binding);
+      const operations = new Map(
+        ["artifact", "stage", "validate", "submit"].map((op) => [
+          binding.name("memory", op),
+          op,
+        ]),
+      );
+      let competingRequests = 0;
+      const run = (name, args) => {
+        const operation = operations.get(name);
+        assert(
+          operation,
+          "Competing worker must use a published HTTP operation",
+        );
+        competingRequests++;
+        // Keep both workers on HTTP. Direct backend calls synchronously run Git
+        // in this loopback server's event loop, starving keep-alive timers long
+        // enough on Windows for the next client request to reuse a stale socket.
+        return original("memory", operation, args);
+      };
       binding.call = async (kind, op, input, signal) => {
         if (kind === "memory" && op === "submit" && !otherPublished) {
           const candidate = await prepare(run, competing);
@@ -224,6 +238,10 @@ for (const lost of [false, true])
       assert.equal(state.work.attempt, 2);
       assert.equal(state.integration_history.length, 1);
       assert.equal(state.revision, 1);
+      assert(
+        competingRequests > 4,
+        "Competing artifact/stage/validation/publication must cross HTTP",
+      );
       retain(lost ? "lost-handoff-after" : "integration-review", store);
       const graph = JSON.parse(
         fs.readFileSync(

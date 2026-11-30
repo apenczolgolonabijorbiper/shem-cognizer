@@ -1,0 +1,98 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "observation": {
+    "schema_version": 1,
+    "invocation_id": "33be1f51-970e-487f-8371-dd64b6f4810d",
+    "state": "committed",
+    "queue": "memory",
+    "work_id": "7a888c92-2033-40f5-9b43-e7787e5ead72",
+    "receipt": {
+      "ok": true,
+      "messages": [],
+      "status": "committed",
+      "id": "fixture-e81962a3-73ec-4dd4-98a9-ea9803fef47a",
+      "provider_version": 1,
+      "run_id": "e81962a3-73ec-4dd4-98a9-ea9803fef47a",
+      "attempt_id": "2cd8ed09-158b-4b2c-9a24-0770d6b67c1b",
+      "base_snapshot": "bed512f7989295005cc675c0f19f55768fe79a6e",
+      "policy_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3",
+      "change_digest": "d50f7f59781b4aff6a911a2c31b72aaf21d685337f24a8732a9faf79f780d033",
+      "candidate_digest": "3b3ad2d3a8a553ada018eab8958e69035418bffca92a07fae344210a1807bf06",
+      "published_at": "2026-11-30T01:28:50.606Z",
+      "verification_id": "2cd8ed09-158b-4b2c-9a24-0770d6b67c1b",
+      "snapshot_id": "e02212d366e7d50ceffe4371cde3dd4c937d2f73"
+    },
+    "validation": {
+      "candidate_digest": "fd1de2261d9bd6c0dc3e34a506587f46ffe4d6169e797d327a2e713c7abed84c",
+      "warnings": [],
+      "warning_summary": {
+        "total": 0,
+        "truncated": false
+      }
+    },
+    "semantic_review": null,
+    "durable_checkpoint": null,
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Synthetic scripted MCP fixture; no language model used",
+      "cost": null
+    },
+    "usage": {
+      "last_call": null,
+      "total_tokens": null,
+      "reserved_or_observed_tokens": 105152,
+      "exact": false
+    },
+    "error": null
+  },
+  "cognitive": {
+    "schema_version": 1,
+    "invocation_id": "8f6f563d-2f37-452c-a322-7643a58a6825",
+    "state": "committed",
+    "queue": "cognitive",
+    "work_id": "d11442b9-cbef-4bce-a5b5-68cece6942ad",
+    "receipt": {
+      "ok": true,
+      "messages": [],
+      "status": "committed",
+      "task_state": "completed",
+      "task_id": "3f1bd631-003e-434c-b996-47cb9dd74e41",
+      "work_id": "d11442b9-cbef-4bce-a5b5-68cece6942ad",
+      "attempt": 1,
+      "task_revision": 1,
+      "submission_id": "946ec905-d705-4f5a-a028-ef815e4c77a1",
+      "candidate_digest": "590eb766c1624e044b2c35f34e978601a1e4b8eea85df7f00faa8ff196ee7638",
+      "binding": {
+        "instance_id": "cb9ac4df-64e8-4229-9688-579be9a8b9c8",
+        "snapshot_id": "e02212d366e7d50ceffe4371cde3dd4c937d2f73",
+        "guidance_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3"
+      },
+      "published_at": "2026-11-30T01:28:56.787Z"
+    },
+    "validation": {
+      "candidate_digest": "590eb766c1624e044b2c35f34e978601a1e4b8eea85df7f00faa8ff196ee7638",
+      "warnings": [],
+      "warning_summary": null
+    },
+    "semantic_review": null,
+    "durable_checkpoint": null,
+    "model": {
+      "requested": null,
+      "observed": null,
+      "configuration": "Synthetic scripted MCP fixture; no language model used",
+      "cost": null
+    },
+    "usage": {
+      "last_call": null,
+      "total_tokens": null,
+      "reserved_or_observed_tokens": 174271,
+      "exact": false
+    },
+    "error": null
+  },
+  "completed_delegations": 6,
+  "external_reads": 1,
+  "claims": "Separate observation and cognitive queues; fixture-only inference"
+}

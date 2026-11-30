@@ -46,6 +46,25 @@
       },
       "required": ["type", "reason"],
       "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "external_read"
+        },
+        "server": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "input": {
+          "type": "object"
+        }
+      },
+      "required": ["type", "server", "tool", "input"],
+      "additionalProperties": false
     }
   ],
   "type": "object"

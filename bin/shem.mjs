@@ -4,10 +4,11 @@ import { loadConfig, scopeOf } from "../src/config.mjs";
 import { StateStore } from "../src/state.mjs";
 import { HostBinding } from "../src/host.mjs";
 import { InferenceAdapter } from "../src/inference.mjs";
+import { ExternalTools } from "../src/external-tools.mjs";
 import { Driver, isTerminal } from "../src/driver.mjs";
 import { requireThat, safeError, ShemError } from "../src/util.mjs";
 const [command, flag, file, ...extra] = process.argv.slice(2);
-let host, store;
+let host, store, inference, externalTools;
 try {
   requireThat(
     flag === "--config" &&
@@ -42,12 +43,21 @@ try {
     );
   } else {
     store.acquire();
-    if (!["abandon", "renew"].includes(command))
-      new InferenceAdapter(config.inference, config.limits).ready();
     host = new HostBinding(config.host, config.limits);
     const controller = new AbortController();
     for (const sig of ["SIGINT", "SIGTERM"])
       process.once(sig, () => controller.abort());
+    inference = new InferenceAdapter(config.inference, config.limits);
+    externalTools = new ExternalTools(config.external_tools, config.limits);
+    if (["doctor", "once", "loop"].includes(command)) {
+      await inference.ready(controller.signal);
+      await externalTools.ready(controller.signal);
+    } else if (
+      command === "resume" &&
+      store.read()?.phase === "read_pending" &&
+      store.read()?.pending_read?.operation === "external"
+    )
+      await externalTools.ready(controller.signal);
     const ready = await host.connect(controller.signal);
     for (const queue of config.queues)
       requireThat(host.supports(queue), "host_capability_missing");
@@ -67,7 +77,8 @@ try {
       const driver = new Driver({
         config,
         host,
-        inference: new InferenceAdapter(config.inference, config.limits),
+        inference,
+        externalTools,
         store,
         scope,
       });
@@ -107,5 +118,7 @@ try {
   process.exitCode = 1;
 } finally {
   await host?.close().catch(() => {});
+  await inference?.close().catch(() => {});
+  await externalTools?.close().catch(() => {});
   store?.release();
 }

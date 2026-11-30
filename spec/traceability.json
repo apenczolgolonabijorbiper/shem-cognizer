@@ -119,6 +119,33 @@
         12,
         13
       ]
+    },
+    {
+      "source": [
+        "src/delegation.mjs",
+        "src/mcp-peer.mjs",
+        "src/external-tools.mjs",
+        "src/inference.mjs",
+        "src/driver.mjs",
+        "schemas/agent-tools.json",
+        "schemas/agent-response.schema.json"
+      ],
+      "section": "InferenceAdapter / ExternalTools / Invocation explicit MCP contracts and received-result recovery",
+      "tests": [
+        "tests/mcp.test.mjs",
+        "tests/mcp-fixture.mjs",
+        "tests/restart.test.mjs",
+        "tests/driver-kill-fixture.mjs"
+      ],
+      "issues": [
+        3,
+        5,
+        8,
+        9,
+        11,
+        12,
+        13
+      ]
     }
   ],
   "fixtures": "fixtures/operational-cases.json",

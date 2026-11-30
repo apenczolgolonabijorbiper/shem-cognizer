@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records
+ok 1 - config-2 HTTP slot adapter commits exact source-grounded files and preserves prior records
+  ---
+  duration_ms: 6142.879448
+  type: 'test'
+  ...
+# Subtest: config-2 moved HEAD requires bounded integration review
+ok 2 - config-2 moved HEAD requires bounded integration review
+  ---
+  duration_ms: 6151.593329
+  type: 'test'
+  ...
+# Subtest: config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt
+ok 3 - config-2 moved HEAD requires bounded integration review; lost handoff resumes new attempt
+  ---
+  duration_ms: 6365.367131
+  type: 'test'
+  ...
+# Subtest: config-2 policy change stops the old draft without automatic inference repair
+ok 4 - config-2 policy change stops the old draft without automatic inference repair
+  ---
+  duration_ms: 2324.313524
+  type: 'test'
+  ...
+# Subtest: config-2 source change stops the old draft without automatic inference repair
+ok 5 - config-2 source change stops the old draft without automatic inference repair
+  ---
+  duration_ms: 2213.71415
+  type: 'test'
+  ...
+# Subtest: config-2 lost committed response recovers the actual receipt without resubmission
+ok 6 - config-2 lost committed response recovers the actual receipt without resubmission
+  ---
+  duration_ms: 2997.132351
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 26517.283055
