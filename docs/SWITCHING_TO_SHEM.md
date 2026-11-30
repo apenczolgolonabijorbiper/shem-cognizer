@@ -19,7 +19,7 @@ recovery procedure, not certification of the full switch matrix in #17.
 5. Select the intended private Shem config under its supervisor. `doctor` verifies
    the pair and capabilities; `once` runs one bounded invocation; `loop` is finite.
    For remote operation provision the host routing binding first as documented in
-   published Chelm 1.4.0 docs/COGNIZER_ROUTING.md. Shem registers its readiness but
+   published Chelm 1.5.0 docs/COGNIZER_ROUTING.md. Shem registers its readiness but
    cannot change operator routing policy. Enforced preference requires the actual
    configured principal; executor.id/model are provenance fields, not authority.
 6. Verify the selected process/principal and retained host receipts. Resume normal
@@ -36,6 +36,12 @@ account share an identity. Readiness registration is not a model-quality verdict
 The base remains the reference. Promotion/legacy recommendation changes and
 installed selection are independent. No automatic fallback may replay owned or
 uncertain work. Competing-worker/fallback/rollback acceptance is still pending.
+
+If `host.checkpoint` is enabled, `checkpoint_pending` is unresolved durable work
+even though a local committed receipt exists. Resume the original save before
+draining/switching sessions or cognizers. Keep the existing authoritative durable
+head and intake; do not restore an older checkpoint to roll back worker selection.
+See [local checkpoint recovery](LOCAL_CHECKPOINTS.md).
 
 ---
 

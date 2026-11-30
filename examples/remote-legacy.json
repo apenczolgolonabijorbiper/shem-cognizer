@@ -5,8 +5,8 @@
     "transport": "http",
     "url": "https://your-chelm.example/mcp/your-runtime",
     "token_env": "SHEM_HOST_TOKEN",
-    "chelm_version": "1.4.0",
-    "harness_version": "0.14.0",
+    "chelm_version": "1.5.0",
+    "harness_version": "0.16.0",
     "observation_contract": "remote-worker-v2"
   },
   "inference": {

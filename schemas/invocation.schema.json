@@ -39,7 +39,8 @@
         "stopped",
         "abandoned",
         "inference_received",
-        "final_pending"
+        "final_pending",
+        "checkpoint_pending"
       ]
     },
     "deadline": {

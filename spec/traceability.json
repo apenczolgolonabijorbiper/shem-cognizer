@@ -72,7 +72,7 @@
       "source": [
         "tools/parity.mjs",
         "tools/package.mjs",
-        "tools/prepare-upstream.py"
+        "tools/prepare-upstream.mjs"
       ],
       "section": "Qualification",
       "tests": [
@@ -145,6 +145,50 @@
         11,
         12,
         13
+      ]
+    },
+    {
+      "source": [
+        "src/host.mjs",
+        "src/driver.mjs",
+        "src/config.mjs",
+        "schemas/config.schema.json",
+        "schemas/invocation.schema.json",
+        "bin/shem.mjs"
+      ],
+      "section": "LocalCheckpoint / Invocation durable-save recovery and credential isolation",
+      "tests": [
+        "tests/checkpoint.test.mjs",
+        "tests/driver-kill-fixture.mjs"
+      ],
+      "issues": [
+        3,
+        9,
+        10,
+        11,
+        12,
+        13,
+        17
+      ]
+    },
+    {
+      "source": [
+        "tools/prepare-upstream.mjs",
+        "compatibility.json",
+        ".github/workflows/ci.yml"
+      ],
+      "section": "Qualification latest supported pair and Node-only verification",
+      "tests": [
+        "tests/upstream.test.mjs",
+        "tests/integration.test.mjs",
+        "tests/legacy.test.mjs",
+        "tests/checkpoint.test.mjs"
+      ],
+      "issues": [
+        2,
+        12,
+        13,
+        14
       ]
     }
   ],

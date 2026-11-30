@@ -36,6 +36,14 @@ try {
         invocation_id: state?.invocation_id ?? null,
         work_id: state?.work?.work_id ?? null,
         receipt: state?.receipt ?? null,
+        durable_checkpoint: state?.durable_checkpoint ?? null,
+        persistence: state?.durable_checkpoint
+          ? "durably-saved"
+          : state?.phase === "checkpoint_pending"
+            ? "checkpoint-pending"
+            : state?.receipt?.status === "committed"
+              ? "local-committed"
+              : null,
         semantic_review: null,
         reference: "base",
         qualification: "candidate",

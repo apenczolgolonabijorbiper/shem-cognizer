@@ -27,7 +27,7 @@ HostBinding {
     stdio may verify through explicitly configured local root/runtime;
     otherwise require routing-worker status from the provisioned authenticated identity;
     require exact Harness manifest; register only implemented memory/cognitive contracts;
-    heartbeat before new claims; never modify routing policy or grant identity authority;
+    register/heartbeat only before new claims, never during recovery preflight; never modify routing policy or grant identity authority;
   normalize operation names using Chelm's published CLI/stdio/HTTP mapping;
   memory_worker = contract 3; cognitive_worker = task/context/result 1 over worker 2;
   forbid queue substitution; default observations require provider memory-worker-v3;
@@ -156,4 +156,34 @@ Qualification {
   candidate package is labelled unqualified and does not publish or upgrade consumers;
   latest supported releases must be rechecked before any future release;
   initial reference remains base; promotion and legacy designation require separate evidence;
+}
+
+LocalCheckpoint {
+  explicit host.checkpoint only on CLI; latest pair Chelm 1.5.0 / Harness 0.16.0;
+  negotiate runtime-checkpoint-v1 + durable-session-v1 after full package verification;
+  verify local runtime identity independently from authenticated coordinator status;
+  Node 24+; no Python runtime/preparation fallback;
+  credentials: session-only child env mapping, forbid model/agent/external disclosure;
+    reject endpoint-role reuse, non-HTTPS except loopback and credential URLs;
+  application owns initialize/acquire/stop/reset/intake/replay/cleanup; never infer authority;
+  before new claim and inference/upload: finite session status, check owned runtime/expiry;
+    renew the saved local session binding to verify its ID/generation/fence;
+    require remaining window > request budget + 2s;
+    expired/fenced => refuse, never implicitly acquire; request limit < 298000ms;
+  committed host receipt => persist receipt + checkpoint_pending BEFORE session I/O;
+  checkpoint_pending is nonterminal: forbid new claims/abandon/worker-renew;
+  freeze {runtime_id,generation,publication:{submission_id:shem-invocation-ID,
+    request_ids:[],projection:current-authoritative-head-projection-or-null},digest};
+  preserve application projection; do not acknowledge application intake implicitly;
+  recovery: verify frozen digest; delegate SAME save to Chelm BEFORE local cognition budgets;
+    host owns inventory/upload/publish/recover; no direct store mutation or head fallback;
+  verify durable receipt: exact runtime/generation/ID/digest/acknowledgements/projection;
+    positive revision + valid checkpoint/hash identities; otherwise retain pending;
+  authenticated matching receipt => durable_checkpoint + committed; persistence=durably-saved;
+    local host receipt is retained separately; semantic review remains separate/null;
+  crash after local commit or durable save => same save, no new inference/local submission;
+    lost durable save reply => no additional upload/publication once receipt known;
+  reset/storage failure/unknown response => pending, never saved or restored-old-head;
+  reconnect preflight is read-only; defer routing registration/heartbeat until a new claim;
+  stale process/operation/store locks require supervised inspection, never lock theft;
 }

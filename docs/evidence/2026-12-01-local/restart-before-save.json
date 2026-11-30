@@ -1,0 +1,43 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "state": "committed",
+  "local_receipt": {
+    "ok": true,
+    "messages": [],
+    "status": "committed",
+    "id": "fixture-a2251356-6e23-469c-a643-e62cacbe57dd",
+    "provider_version": 1,
+    "run_id": "a2251356-6e23-469c-a643-e62cacbe57dd",
+    "attempt_id": "00b456be-6136-4347-b38b-6f6ff23f3b74",
+    "base_snapshot": "8f039772a340182cae8b9fb11f9b2e4300d7f860",
+    "policy_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3",
+    "change_digest": "9ac678bf3bfef4767f7d89cbdc521b55d20d063b7056f4cedc4bf9707173b6ff",
+    "candidate_digest": "483e8714142d61763395573d45b7995d3f1693f1fed58726c7cd3acad7928f61",
+    "published_at": "2026-11-30T23:39:24.697Z",
+    "verification_id": "00b456be-6136-4347-b38b-6f6ff23f3b74",
+    "snapshot_id": "187e9f1caa853be06973ca9ce0ce5025fe30216f"
+  },
+  "durable_checkpoint": {
+    "state": "durably-saved",
+    "runtime_id": "e2dfe918-975b-4871-8273-fecd9cbc641a",
+    "generation": 1,
+    "revision": 2,
+    "submission_id": "shem-6dd34e32-170d-4098-87a5-442843e145f7",
+    "identity": "880aec13a62c752900d9d6eb7f8eb4f29d53967ee8b0d96cf6785bd7ab713fa9",
+    "checkpoint_id": "d0a43770a5b88fb67ed98c4bc021b917e6004e2002e218d30db162660f35d602",
+    "sha256": "886921480b6e7fd5d2e6588be85f5fbae880b4e3dc4131e6b1fc8b65ae4242e5",
+    "key": "e2dfe918-975b-4871-8273-fecd9cbc641a/1/4a49334daf16d9d8be58c09ae11c39ce1d513d877d698ed4eaab8ec1fa85bef8",
+    "request_ids": [],
+    "projection": {
+      "application": "keep this projection"
+    }
+  },
+  "counts": {
+    "inferenceCalls": 0,
+    "submits": 0
+  },
+  "child_exit": 87,
+  "repeated_inference": 0,
+  "repeated_host_submissions": 0
+}

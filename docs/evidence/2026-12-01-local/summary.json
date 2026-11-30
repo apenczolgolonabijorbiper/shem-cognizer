@@ -1,0 +1,40 @@
+{
+  "recorded_at": "2026-12-01",
+  "synthetic": true,
+  "no_language_model_used": true,
+  "platform": "Linux",
+  "node": "24.22.3",
+  "tests": 108,
+  "passed": 108,
+  "failed": 0,
+  "skipped": 0,
+  "cancelled": 0,
+  "pair": {
+    "chelm": "1.5.0",
+    "harness": "0.16.0"
+  },
+  "observed": [
+    "CLI, stdio and HTTP provider/cognitive work",
+    "config-2 authenticated HTTP output slots and integration recovery",
+    "MCP agent/external-read fixtures and original restart boundaries",
+    "separate local and durable completion receipts",
+    "original checkpoint recovery after lost response without inference/local submit/upload/publication replay",
+    "process exits before and after checkpoint save",
+    "projection preservation and empty application intake acknowledgement inventory",
+    "wrong runtime, mismatched receipt and changed save refusal",
+    "reset generation fencing",
+    "expired and replaced session refusal before claim",
+    "saved publishing session renewal",
+    "Node-only archive, checksum, manifest and exact file verification",
+    "source/specification/vector parity and tampering"
+  ],
+  "release_qualification": false,
+  "remaining": [
+    "native local config-2 file-worker recovery binding",
+    "full task/history/correction/conflict/switch and isolation matrices",
+    "actual API and autonomous-agent qualification",
+    "separate semantic review and predeclared base comparison",
+    "production storage and consumer deployment evidence",
+    "release audit and later reference promotion"
+  ]
+}

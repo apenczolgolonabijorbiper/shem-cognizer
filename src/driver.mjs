@@ -89,7 +89,14 @@ export class Driver {
       receipt: s.receipt ?? null,
       validation: s.validation ?? null,
       semantic_review: null,
-      durable_checkpoint: null,
+      durable_checkpoint: s.durable_checkpoint ?? null,
+      persistence: s.durable_checkpoint
+        ? "durably-saved"
+        : s.phase === "checkpoint_pending"
+          ? "checkpoint-pending"
+          : s.receipt?.status === "committed"
+            ? "local-committed"
+            : null,
       model: s.model ?? null,
       usage: {
         last_call: pending ? (pendingUsage ?? null) : (s.usage ?? null),
@@ -104,6 +111,7 @@ export class Driver {
     let s = this.store.read();
     requireThat(!s || terminal.has(s.phase), "recovery_required");
     requireThat(this.host.supports(queue), "host_capability_missing");
+    await this.host.superviseCheckpoint?.(signal);
     await this.inference?.ready?.(signal);
     await this.externalTools?.ready(signal);
     if (s) this.store.archive(s);
@@ -141,6 +149,7 @@ export class Driver {
       );
     // A persisted unknown submission is always reconciled before budget checks or inference.
     if (s.phase === "submit_pending") return this.recoverSubmission(signal);
+    if (s.phase === "checkpoint_pending") return this.finishCheckpoint(signal);
     if (s.phase === "inference_pending") {
       requireThat(
         this.inference?.reconcile,
@@ -240,11 +249,7 @@ export class Driver {
       return this.integrate(status, signal);
     s.recovery_status = status.status;
     if (status.receipt?.status === "committed") {
-      s.receipt = status.receipt;
-      s.phase = "committed";
-      s.error = null;
-      this.save();
-      return this.report();
+      return this.complete(status.receipt, signal);
     }
     requireThat(
       ["assigned", "staging", "submitted"].includes(status.status),
@@ -259,11 +264,88 @@ export class Driver {
     if (isLegacy(s.work) && receipt.status === "integration-required")
       return this.integrate(receipt.work_unit, signal);
     requireThat(receipt.status === "committed", "publication_unconfirmed");
+    return this.complete(receipt, signal);
+  }
+  async complete(receipt, signal) {
+    const s = this.state;
     s.receipt = receipt;
-    s.phase = "committed";
+    s.phase = this.host.checkpointEnabled ? "checkpoint_pending" : "committed";
     s.error = null;
     this.save();
-    return this.report();
+    return s.phase === "checkpoint_pending"
+      ? this.finishCheckpoint(signal)
+      : this.report();
+  }
+  async finishCheckpoint(signal) {
+    const s = this.state;
+    requireThat(
+      s.receipt?.status === "committed" && this.host.checkpointEnabled,
+      "checkpoint_local_commit_required",
+    );
+    try {
+      if (!s.checkpoint) {
+        const status = await this.host.session("status", {}, signal);
+        requireThat(
+          status.runtime_id === this.host.runtimeId &&
+            Number.isInteger(status.generation) &&
+            status.generation >= 1,
+          "checkpoint_runtime_mismatch",
+        );
+        // Never acknowledge application intake implicitly or overwrite its projection.
+        const publication = {
+          submission_id: "shem-" + s.invocation_id,
+          request_ids: [],
+          projection: status.head?.projection ?? null,
+        };
+        s.checkpoint = {
+          runtime_id: status.runtime_id,
+          generation: status.generation,
+          publication,
+          digest: hash(JSON.stringify(publication)),
+        };
+        this.save();
+      }
+      const frozen = s.checkpoint;
+      requireThat(
+        hash(JSON.stringify(frozen.publication)) === frozen.digest,
+        "checkpoint_submission_changed",
+      );
+      // Chelm owns checkpoint inventory, session fencing, immutable upload and recovery.
+      // Its session save recovers this same ID even when the cycle deadline expired.
+      const result = await this.host.session(
+        "save",
+        frozen.publication,
+        signal,
+      );
+      const r = result?.receipt;
+      requireThat(
+        result?.state === "durably-saved" &&
+          r?.state === "durably-saved" &&
+          r.runtime_id === frozen.runtime_id &&
+          r.generation === frozen.generation &&
+          r.submission_id === frozen.publication.submission_id &&
+          r.identity === frozen.digest &&
+          Number.isInteger(r.revision) &&
+          r.revision > 0 &&
+          /^[a-f0-9]{64}$/.test(r.sha256 ?? "") &&
+          /^[a-f0-9]{64}$/.test(r.checkpoint_id ?? "") &&
+          Array.isArray(r.request_ids) &&
+          r.projection !== undefined &&
+          identity(r.request_ids) ===
+            identity(frozen.publication.request_ids) &&
+          identity(r.projection) === identity(frozen.publication.projection),
+        "checkpoint_receipt_mismatch",
+      );
+      s.durable_checkpoint = r;
+      s.phase = "committed";
+      s.error = null;
+      this.save();
+      return this.report();
+    } catch (error) {
+      s.error = safeError(error);
+      this.save();
+      throw error;
+    }
   }
   async integrate(work, signal) {
     const s = this.state;
@@ -292,11 +374,11 @@ export class Driver {
     ])
       delete s[key];
     s.revision = 1;
-    s.phase = work.receipt?.status === "committed" ? "committed" : "loading";
+    s.phase = "loading";
     s.error = null;
-    if (s.phase === "committed") s.receipt = work.receipt;
+    if (work.receipt?.status === "committed")
+      return this.complete(work.receipt, signal);
     this.save();
-    if (s.phase === "committed") return this.report();
     // Keep the original elapsed, inference and tool budgets across every handoff.
     return this.resume(signal);
   }
@@ -737,6 +819,7 @@ export class Driver {
     }
   }
   async supervise(signal) {
+    await this.host.superviseCheckpoint?.(signal);
     const s = this.state;
     if (
       Date.parse(s.work.expires_at) - Date.now() >
@@ -759,7 +842,9 @@ export class Driver {
     requireThat(
       s?.work &&
         !terminal.has(s.phase) &&
-        !["submit_pending", "inference_pending"].includes(s.phase),
+        !["submit_pending", "inference_pending", "checkpoint_pending"].includes(
+          s.phase,
+        ),
       "reconcile_before_renew",
     );
     if (s.queue === "memory" && !isLegacy(s.work))
@@ -783,7 +868,10 @@ export class Driver {
     this.state = this.store.read();
     const s = this.state;
     requireThat(
-      s?.work && s.phase !== "submit_pending",
+      s?.work &&
+        !["submit_pending", "checkpoint_pending", "committed"].includes(
+          s.phase,
+        ),
       "reconcile_before_abandon",
     );
     const result = await this.host.call(

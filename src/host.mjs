@@ -42,6 +42,9 @@ export class HostBinding {
     this.limits = limits;
     this.validators = new Map();
   }
+  get checkpointEnabled() {
+    return !!this.config.checkpoint;
+  }
   get legacyMemory() {
     return this.config.observation_contract === "remote-worker-v2";
   }
@@ -161,53 +164,79 @@ export class HostBinding {
       );
       verifiedLocally = true;
     }
-    let routing;
-    try {
-      routing = await this.call("routing", "status", {}, signal);
-    } catch (error) {
-      if (!verifiedLocally) throw error;
+    let routing, localStatus;
+    if (this.checkpointEnabled) {
+      // Even routing status takes Chelm's operation lock. Use the pure status
+      // command during checkpoint recovery, then negotiate routing at a new claim.
+      localStatus = await this.cli("status", null, {}, signal);
+      this.routingDeferred =
+        localStatus.cognizer_routing?.policy?.mode !== "disabled";
+    } else {
+      try {
+        routing = await this.call("routing", "status", {}, signal);
+      } catch (error) {
+        if (!verifiedLocally) throw error;
+      }
     }
-    if (routing) {
-      requireThat(
-        routing.required_harness_manifest_sha256 ===
-          contract.harness.manifest_sha256,
-        "harness_identity_mismatch",
-      );
-      const requirements = Object.values(routing.required_contracts),
-        declarations = {
-          host_contracts: [
-            ...new Set(requirements.map((x) => x.host_contract)),
-          ],
-          capabilities: [
-            ...new Set(requirements.flatMap((x) => x.capabilities)),
-          ],
-          harness_manifest_sha256: contract.harness.manifest_sha256,
-        };
-      requireThat(
-        declarations.host_contracts.every((x) =>
-          [
-            this.legacyMemory ? "remote-worker-v2" : "memory-worker-v3",
-            "cognitive-worker-v2",
-          ].includes(x),
-        ),
-        "unsupported_worker_contract",
-      );
-      await this.call("routing", "register", declarations, signal);
-      this.routingReady = true;
-    }
+    if (routing) this.configureRouting(routing);
     requireThat(verifiedLocally || routing, "pair_preflight_unavailable");
     this.trustedIdentity =
       routing?.identity ??
-      (await this.cli("routing", "status", {}, signal)).local_identity;
+      (localStatus ?? (await this.cli("status", null, {}, signal)))
+        .cognizer_routing?.local_identity;
     requireThat(
       this.trustedIdentity?.principal,
       "principal_preflight_unavailable",
     );
+    if (this.checkpointEnabled) {
+      requireThat(c.transport === "cli", "checkpoint_cli_required");
+      requireThat(
+        process.env[c.checkpoint.token_env],
+        "checkpoint_credential_missing",
+      );
+      const version = await this.cli("version", null, {}, signal);
+      requireThat(
+        version.contracts?.runtime_checkpoint === 1 &&
+          version.contracts?.durable_session === 1 &&
+          version.capabilities?.includes("durable-session-v1"),
+        "checkpoint_capability_missing",
+      );
+      this.runtimeId = localStatus.runtime_id;
+      requireThat(
+        typeof this.runtimeId === "string",
+        "checkpoint_runtime_missing",
+      );
+    }
     return {
       pair: { chelm: c.chelm_version, harness: c.harness_version },
       transports: c.transport,
       qualification: "candidate",
     };
+  }
+  configureRouting(routing) {
+    requireThat(
+      routing.required_harness_manifest_sha256 ===
+        contract.harness.manifest_sha256,
+      "harness_identity_mismatch",
+    );
+    const requirements = Object.values(routing.required_contracts),
+      declarations = {
+        host_contracts: [...new Set(requirements.map((x) => x.host_contract))],
+        capabilities: [...new Set(requirements.flatMap((x) => x.capabilities))],
+        harness_manifest_sha256: contract.harness.manifest_sha256,
+      };
+    requireThat(
+      declarations.host_contracts.every((x) =>
+        [
+          this.legacyMemory ? "remote-worker-v2" : "memory-worker-v3",
+          "cognitive-worker-v2",
+        ].includes(x),
+      ),
+      "unsupported_worker_contract",
+    );
+    // Registration is a host mutation. Defer it until a new claim so recovery
+    // can connect while Chelm holds a pending local checkpoint publication.
+    this.routingDeclarations = declarations;
   }
   name(kind, operation) {
     if (kind === "routing") return "chelm_routing_" + operation;
@@ -255,6 +284,45 @@ export class HostBinding {
           ];
     return operations.every((op) => this.validators.has(this.name(kind, op)));
   }
+  async superviseCheckpoint(signal) {
+    if (!this.checkpointEnabled) return;
+    const status = await this.session("status", {}, signal);
+    requireThat(
+      status.runtime_id === this.runtimeId,
+      "checkpoint_runtime_mismatch",
+    );
+    requireThat(
+      Number.isFinite(status.session?.expires_at) &&
+        status.session.expires_at > Date.now(),
+      "checkpoint_session_expired",
+    );
+    // Renewal verifies the local saved binding's session ID/fence with the
+    // coordinator. An active session owned by a different workspace is insufficient.
+    const renewed = await this.session("renew", {}, signal),
+      binding = renewed.binding;
+    requireThat(
+      binding?.session_id === status.session.session_id &&
+        binding.generation === status.generation &&
+        binding.fence === status.session.fence,
+      "checkpoint_session_binding_changed",
+    );
+    requireThat(
+      Number.isFinite(binding.expires_at) &&
+        binding.expires_at - Date.now() > this.limits.request_ms + 2000,
+      "checkpoint_session_window_insufficient",
+    );
+  }
+  async session(operation, input = {}, signal) {
+    requireThat(
+      this.checkpointEnabled && this.config.transport === "cli",
+      "checkpoint_cli_required",
+    );
+    requireThat(
+      ["status", "renew", "save"].includes(operation),
+      "checkpoint_operation_forbidden",
+    );
+    return this.cli("session", operation, input, signal);
+  }
   async cli(command, operation, input, signal) {
     const args = [
       path.join(this.config.root, "bin/chelm.mjs"),
@@ -283,6 +351,27 @@ export class HostBinding {
           "HTTP_PROXY",
           "NO_PROXY",
         ]),
+        ...(command === "session"
+          ? {
+              env: {
+                ...envFrom([
+                  "PATH",
+                  "SystemRoot",
+                  "HOME",
+                  "USERPROFILE",
+                  "TEMP",
+                  "TMP",
+                  "NODE_EXTRA_CA_CERTS",
+                  "HTTPS_PROXY",
+                  "HTTP_PROXY",
+                  "NO_PROXY",
+                ]),
+                CHELM_SESSION_URL: this.config.checkpoint.url,
+                CHELM_SESSION_TOKEN:
+                  process.env[this.config.checkpoint.token_env],
+              },
+            }
+          : {}),
       }),
     );
   }
@@ -299,8 +388,22 @@ export class HostBinding {
     return result;
   }
   async call(kind, operation, input = {}, signal) {
-    if (operation === "next" && this.routingReady)
+    if (operation === "next" && this.routingDeferred) {
+      this.configureRouting(await this.call("routing", "status", {}, signal));
+      this.routingDeferred = false;
+    }
+    if (operation === "next" && this.routingDeclarations) {
+      if (!this.routingReady) {
+        await this.call(
+          "routing",
+          "register",
+          this.routingDeclarations,
+          signal,
+        );
+        this.routingReady = true;
+      }
       await this.call("routing", "heartbeat", {}, signal);
+    }
     const name = this.name(kind, operation),
       validate = this.validators.get(name);
     requireThat(validate, "host_capability_missing");

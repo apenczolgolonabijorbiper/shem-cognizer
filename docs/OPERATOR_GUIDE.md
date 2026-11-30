@@ -1,14 +1,16 @@
 # Operate the implementation candidate
 
-Use Node >=22.12.0 and `npm ci --ignore-scripts`. A native HTTP worker needs Node
+Use Node >=24.0.0 and `npm ci --ignore-scripts`. A native HTTP worker needs Node
 and the locked dependencies only. The owner host separately needs its published
-Harness, Python and Git. Keep vendor packages read-only and put Shem configuration
+Harness and Git; Python is not a runtime dependency. Keep vendor packages read-only and put Shem configuration
 and operational state outside vendor directories and IIS public roots.
 
 Copy examples/local.json to a private operator path and replace every placeholder.
-Select exactly the verified Chelm 1.4.0 / Harness 0.14.0 pair; use Chelm's documented
+Select exactly the verified Chelm 1.5.0 / Harness 0.16.0 pair; use Chelm's documented
 package preparation and runtime upgrade procedures separately. Shem neither
-initializes/upgrades a runtime nor selects a provider. Default observation processing requires an already selected config-3 provider.
+initializes/upgrades a runtime nor selects a provider. Drain prior candidate invocations
+using their original binaries/configuration before changing the pinned pair. An
+unresolved invocation cannot be resumed under a different scope or package pair. Default observation processing requires an already selected config-3 provider.
 For config-2, use the explicit HTTP recipe below; no automatic fallback occurs.
 
 Configure your actual gateway's compatible chat-completions base URL and model.
@@ -30,8 +32,8 @@ node bin/shem.mjs loop --config /private/shem.json
 ```
 
 `doctor` checks the host pair/capabilities and referenced model credential, without
-claiming work or invoking inference. MCP routing registration/heartbeat is a real
-readiness mutation for an already administrator-provisioned identity. It cannot
+claiming work or invoking inference. Routing identity inspection is read-only. Registration/heartbeat is deferred
+until a new claim and uses an already administrator-provisioned identity. It cannot
 create that identity, change policy or prove semantic quality. `once` starts with
 the first configured queue. `loop` alternates queues for at most limits.cycles and
 honors no-work delays. Scheduling belongs in your service supervisor; stopping a
@@ -70,8 +72,8 @@ For stdio, replace only host with this shape (absolute paths are operator values
   "args":["/vendor/chelm-host/bin/chelm-mcp.mjs","--runtime","/private/runtime"],
   "root":"/vendor/chelm-host",
   "runtime":"/private/runtime",
-  "chelm_version":"1.4.0",
-  "harness_version":"0.14.0",
+  "chelm_version":"1.5.0",
+  "harness_version":"0.16.0",
   "env_names":["PATH","HOME","SystemRoot","USERPROFILE","TEMP","TMP"]
 }
 ```
@@ -84,8 +86,8 @@ OAuth bearer token in a referenced environment variable. No owner paths are used
   "transport":"http",
   "url":"https://your-host.example/mcp/your-runtime",
   "token_env":"SHEM_HOST_TOKEN",
-  "chelm_version":"1.4.0",
-  "harness_version":"0.14.0"
+  "chelm_version":"1.5.0",
+  "harness_version":"0.16.0"
 }
 ```
 
@@ -133,7 +135,7 @@ needed by child processes must be explicitly allowed. Do not put credentials in 
 For deterministic acceptance on disposable runtimes:
 
 ```sh
-python3 tools/prepare-upstream.py --destination /tmp/shem-upstreams
+node tools/prepare-upstream.mjs --destination /tmp/shem-upstreams
 cd /tmp/shem-upstreams/chelm-host
 npm ci --ignore-scripts
 cd /path/to/shem-cognizer
@@ -178,3 +180,13 @@ changes and opaque failures stop processing; inspect the saved diagnostic and
 abandon/reclaim explicitly. Unknown host status cannot trigger a submission retry.
 These deterministic paths have synthetic qualification only, without a model-quality
 verdict or an operational deployment certification.
+
+
+## Optional durable local saves
+
+See [LOCAL_CHECKPOINTS.md](LOCAL_CHECKPOINTS.md) and
+[examples/local-checkpoint.json](../examples/local-checkpoint.json). This requires
+a separately provisioned authenticated local session and explicit `host.checkpoint`
+configuration on the CLI transport. Shem does not initialize, acquire, reset or
+switch sessions automatically. A pending save must be recovered before a new claim,
+selection change or rollback. The model never receives session credentials.
