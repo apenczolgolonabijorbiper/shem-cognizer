@@ -72,6 +72,14 @@ export class Driver {
   }
   report() {
     const s = this.state;
+    const pending =
+      Number.isFinite(s.inference_reserved) &&
+      s.inference_id !== s.inference_accounted_id;
+    const pendingUsage = pending ? s.inference_result?.usage : null;
+    const pendingTokens = pending
+      ? (pendingUsage?.total_tokens ?? s.inference_reserved)
+      : 0;
+    const exact = !!s.usage_known && (!pending || !!pendingUsage);
     return {
       schema_version: 1,
       invocation_id: s.invocation_id,
@@ -84,10 +92,10 @@ export class Driver {
       durable_checkpoint: null,
       model: s.model ?? null,
       usage: {
-        last_call: s.usage ?? null,
-        total_tokens: s.usage_known ? s.total_tokens : null,
-        reserved_or_observed_tokens: s.total_tokens ?? 0,
-        exact: !!s.usage_known,
+        last_call: pending ? (pendingUsage ?? null) : (s.usage ?? null),
+        total_tokens: exact ? (s.total_tokens ?? 0) + pendingTokens : null,
+        reserved_or_observed_tokens: (s.total_tokens ?? 0) + pendingTokens,
+        exact,
       },
       error: s.error ?? null,
     };
@@ -559,6 +567,7 @@ export class Driver {
     s.usage = response.usage;
     s.total_tokens += response.usage?.total_tokens ?? s.inference_reserved;
     s.usage_known &&= !!response.usage;
+    s.inference_accounted_id = s.inference_id;
     s.messages.push({ role: "assistant", content: JSON.stringify(step) });
     if (phase === "stopped") s.stop_reason = step.reason;
     s.phase = phase;

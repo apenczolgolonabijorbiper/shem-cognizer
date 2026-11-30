@@ -37,6 +37,11 @@ Running, failed, cancelled and not_found states contain no fabricated result.
 Every response must echo principal, delegation ID and the canonical SHA-256 of
 messages (`identity` in `src/util.mjs`); returning another binding is a refusal.
 
+An unresolved call reports unknown total usage and its reserved allowance. A saved
+result with measured usage can be reported before decision consumption; accepting
+it accounts the same inference ID once. Host abandonment does not turn an unknown
+inference cost into an exact zero.
+
 The server must atomically reserve `(authenticated principal, delegation_id)` before
 execution, reject changed digests/options on retries, enforce the supplied deadline
 and output/budget bounds, prohibit further agent delegation and durably retain the

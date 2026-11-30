@@ -119,6 +119,8 @@ Invocation {
   independent finite rounds/tool calls/context/output/elapsed/token/repair budgets;
   reserve UTF-8 input bytes + 64/message + output limit when exact tokens unknown;
   persist each inference result; requested/observed model and actual/unknown usage separately;
+  pending/unconsumed inference is reported as its observed usage or reserved unknown cost,
+    never an exact zero; preserve that distinction after host abandonment; account once by inference ID;
   returned cognitive usage and coverage come from host receipt; model metadata from adapter;
   read_only forbids learning.json; propose_learning does not approve publication;
   before bounded inference/upload: renew near expiry; provider renew marks rebase_required;

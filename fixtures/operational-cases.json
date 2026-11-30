@@ -400,6 +400,20 @@
         "server_deadline": "original-cycle-deadline",
         "renewed_budget": false
       }
+    },
+    {
+      "id": "unknown-inference-cost",
+      "input": {
+        "phase": "inference_pending",
+        "reserved_tokens": 200,
+        "usage": null
+      },
+      "expect": {
+        "exact": false,
+        "total_tokens": null,
+        "reserved_or_observed_tokens": 200,
+        "same_after_host_abandonment": true
+      }
     }
   ]
 }

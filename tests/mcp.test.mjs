@@ -455,6 +455,27 @@ test("expired cycle may recover delegation evidence but cannot publish or renew 
   assert.equal(store.read().deadline, state.deadline);
 });
 
+test("an unresolved or unconsumed inference reports pending cost instead of exact zero", (t) => {
+  const { c, scope, store, state } = pending(t);
+  const driver = new Driver({ config: c, scope, store, host: {} });
+  driver.state = state;
+  assert.deepEqual(driver.report().usage, {
+    last_call: null,
+    total_tokens: null,
+    reserved_or_observed_tokens: 200,
+    exact: false,
+  });
+  state.phase = "abandoned";
+  assert.equal(driver.report().usage.exact, false);
+  state.inference_result = { step: stop, usage: { total_tokens: 25 } };
+  assert.equal(driver.report().usage.total_tokens, 25);
+  assert.equal(driver.report().usage.exact, true);
+  state.phase = "inference_received";
+  driver.acceptInference();
+  assert.equal(driver.report().usage.total_tokens, 25);
+  assert.equal(driver.report().usage.reserved_or_observed_tokens, 25);
+});
+
 test("external read decisions consume the common tool budget and remain untrusted user data", async (t) => {
   const { c, scope, store, state } = pending(t, "inference_received");
   state.inference_result = {

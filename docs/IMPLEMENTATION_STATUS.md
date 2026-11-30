@@ -68,7 +68,7 @@ Latest release/catalog source checks:
 Continuation on **2026-11-30** adds explicit MCP delegation and external read
 bindings, durable received-decision/final-receipt recovery and seven actual child
 termination boundaries. [Retained evidence](evidence/2026-11-30-mcp/README.md):
-**77/77 deterministic checks pass**, zero skipped, Linux / Node 24.22.3, against
+**78/78 deterministic checks pass**, zero skipped, Linux / Node 24.22.3, against
 the unchanged verified 1.4.0 / 0.14.0 pair. MCP fixtures are scripted services;
 these results do not qualify an actual model, agent or semantic outcome.
 

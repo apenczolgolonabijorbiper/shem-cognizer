@@ -1,7 +1,7 @@
 {
   "synthetic": true,
   "no_language_model_used": true,
-  "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8",
+  "delegation_id": "525651bd-4a14-454c-b248-0f8e5305cac5",
   "input_digest": "8945a37f31d0d5b9ebbc5e668e222367f73389b309a9f2fe638708a262860237",
   "input": [
     {
@@ -11,7 +11,7 @@
   ],
   "result": {
     "schema_version": 1,
-    "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8",
+    "delegation_id": "525651bd-4a14-454c-b248-0f8e5305cac5",
     "input_digest": "8945a37f31d0d5b9ebbc5e668e222367f73389b309a9f2fe638708a262860237",
     "principal": "synthetic-worker",
     "status": "completed",
@@ -36,7 +36,7 @@
     },
     {
       "name": "shem_agent_start",
-      "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8"
+      "delegation_id": "525651bd-4a14-454c-b248-0f8e5305cac5"
     },
     {
       "name": "shem_agent_describe",
@@ -44,7 +44,7 @@
     },
     {
       "name": "shem_agent_status",
-      "delegation_id": "a2980da1-053c-4518-8889-4693f862f9c8"
+      "delegation_id": "525651bd-4a14-454c-b248-0f8e5305cac5"
     }
   ],
   "starts": 1,

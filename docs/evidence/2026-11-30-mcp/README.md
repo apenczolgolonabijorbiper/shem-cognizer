@@ -5,8 +5,8 @@ was used.** Published Chelm 1.4.0 / Harness 0.14.0 archives, checksums, manifest
 complete inventories were verified by `tools/prepare-upstream.py`. Temporary owner
 runtimes use those unchanged packages. No consumer installation was touched.
 
-The full deterministic suite passed **77/77**, with zero failures, cancellations or
-skips, on Linux / Node 24.22.3 in 85,979.85 ms. `tests.tap` preserves the exact
+The full deterministic suite passed **78/78**, with zero failures, cancellations or
+skips, on Linux / Node 24.22.3 in 82,293.71 ms. `tests.tap` preserves the exact
 output; `summary.json` records every observed case, counts and source/schema/spec
 hashes. Cross-platform hosted checks are separate observations.
 

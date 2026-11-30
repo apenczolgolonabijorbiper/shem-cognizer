@@ -4,36 +4,36 @@
   "boundary": "phase:final_pending",
   "before": {
     "phase": "final_pending",
-    "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
-    "inference_id": "a634cbed-20c6-47f3-8424-58cfad8ef71d",
+    "work_id": "6c83c438-c94b-485e-8549-5bafe2fd8efe",
+    "inference_id": "4b51ddbc-3554-40b4-8109-5c8b2bba1b03",
     "submission": null
   },
   "result": {
     "schema_version": 1,
-    "invocation_id": "4ca787b9-6029-4ed2-82ac-3862da378abc",
+    "invocation_id": "ca72cabb-edbf-4c9e-8679-f70596fa5954",
     "state": "committed",
     "queue": "cognitive",
-    "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
+    "work_id": "6c83c438-c94b-485e-8549-5bafe2fd8efe",
     "receipt": {
       "ok": true,
       "messages": [],
       "status": "committed",
       "task_state": "needs_input",
-      "task_id": "bea62e94-e9b9-46f5-9a89-6517c6fd431a",
-      "work_id": "f84219d9-ce83-4ae6-bfda-1842da7dbc29",
+      "task_id": "46d816a1-cde6-431c-a8a2-c726cf5e6ccc",
+      "work_id": "6c83c438-c94b-485e-8549-5bafe2fd8efe",
       "attempt": 1,
       "task_revision": 1,
-      "submission_id": "3c6dd3e5-fb7d-4e7c-9c13-6ae6d7081518",
-      "candidate_digest": "e711f4147bc93346dc4e311b8e3c66b16bce4c15ed0896d388b56a203c16435e",
+      "submission_id": "782b6db7-6343-449f-a06f-41ebf5c093d8",
+      "candidate_digest": "f6c07dc4d4adac4a224173b86f9391dd9fe656c1e35ba69f4040bb7f207edc13",
       "binding": {
-        "instance_id": "853096d2-018c-4352-8d33-3f24927a61d1",
-        "snapshot_id": "526a4c13a34edf2a80146ef739fc806e394ebc03",
+        "instance_id": "95cda9d0-9197-4177-99fb-b5b39357fc48",
+        "snapshot_id": "c53ebf1a87f9d2ca328a7c3fffde14ab33e993b8",
         "guidance_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3"
       },
-      "published_at": "2026-11-30T01:23:28.015Z"
+      "published_at": "2026-11-30T01:29:08.839Z"
     },
     "validation": {
-      "candidate_digest": "e711f4147bc93346dc4e311b8e3c66b16bce4c15ed0896d388b56a203c16435e",
+      "candidate_digest": "f6c07dc4d4adac4a224173b86f9391dd9fe656c1e35ba69f4040bb7f207edc13",
       "warnings": [],
       "warning_summary": null
     },
@@ -55,8 +55,8 @@
   },
   "resumed_submits": 1,
   "start_ids": [
-    "79481f2a-643a-431d-985f-70e620b07a81",
-    "a634cbed-20c6-47f3-8424-58cfad8ef71d"
+    "7314646a-a37b-4781-b017-dd2ecbf15473",
+    "4b51ddbc-3554-40b4-8109-5c8b2bba1b03"
   ],
   "duplicate_start_ids": false,
   "supervisor_cleared_owned_dead_child_lock": true
