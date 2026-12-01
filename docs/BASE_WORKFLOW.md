@@ -1,3 +1,10 @@
+Current exact pair: Chelm 1.5.0 / Harness 0.16.0 (2026-12-01), with archive,
+manifest, protocol and tool-shape identities in `compatibility.json`. The reuse map
+below records the original 1.4.0 / 0.14.0 derivation. Consumed protocols are now
+rehashed from the newer published Harness; no independent memory model was forked.
+Local-session save/renew/recovery reuses Chelm's published CLI; Shem adds only
+invocation binding, frozen publication metadata and separate completion reporting.
+
 # Base inventory and reuse map
 
 Inventory date: 2026-11-28. Exact published identities are in `compatibility.json`.

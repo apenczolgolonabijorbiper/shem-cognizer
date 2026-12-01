@@ -414,6 +414,110 @@
         "reserved_or_observed_tokens": 200,
         "same_after_host_abandonment": true
       }
+    },
+    {
+      "id": "local-commit-checkpoint-pending",
+      "input": {
+        "host_receipt": "committed",
+        "checkpoint_save": "unknown"
+      },
+      "expect": {
+        "state": "checkpoint_pending",
+        "persistence": "checkpoint-pending",
+        "durable_checkpoint": null,
+        "next_claim_allowed": false
+      }
+    },
+    {
+      "id": "checkpoint-original-save-recovery",
+      "input": {
+        "phase": "checkpoint_pending",
+        "elapsed_budget_expired": true,
+        "publish_response": "lost"
+      },
+      "expect": {
+        "next_operation": "same-session-save-ID",
+        "new_inference_calls": 0,
+        "new_host_submit_calls": 0,
+        "new_uploads_after_committed_save": 0,
+        "durable_receipt": "original"
+      }
+    },
+    {
+      "id": "checkpoint-application-owned-intake",
+      "input": {
+        "application_projection": {
+          "existing": "retained"
+        },
+        "durable_intake": [
+          "pending-request"
+        ]
+      },
+      "expect": {
+        "projection": "freeze current authoritative projection",
+        "acknowledged_request_ids": [],
+        "intake_state": "pending"
+      }
+    },
+    {
+      "id": "checkpoint-reset-fence",
+      "input": {
+        "phase": "checkpoint_pending",
+        "coordinator_generation": "reset"
+      },
+      "expect": {
+        "outcome": "host_generation_changed",
+        "durable_checkpoint": null,
+        "restore_old_head": false
+      }
+    },
+    {
+      "id": "checkpoint-crash-after-save",
+      "input": {
+        "child_exit": 87,
+        "boundary": "after:session-save"
+      },
+      "expect": {
+        "next_operation": "recover same save ID",
+        "repeated_inference": 0,
+        "repeated_host_submissions": 0,
+        "repeated_uploads": 0
+      }
+    },
+    {
+      "id": "checkpoint-credential-disclosure",
+      "input": {
+        "inference_env_names": [
+          "SESSION_TOKEN"
+        ],
+        "checkpoint_token_env": "SESSION_TOKEN"
+      },
+      "expect": {
+        "outcome": "checkpoint_credential_disclosure_forbidden",
+        "new_inference_calls": 0
+      }
+    },
+    {
+      "id": "checkpoint-expired-session",
+      "input": {
+        "session_expired": true,
+        "new_cycle": true
+      },
+      "expect": {
+        "outcome": "checkpoint_session_expired",
+        "new_claims": 0
+      }
+    },
+    {
+      "id": "upstream-node-verification",
+      "input": {
+        "archive": "pinned",
+        "member": "package/../escape"
+      },
+      "expect": {
+        "outcome": "upstream_zip_path",
+        "files_written": 0
+      }
     }
   ]
 }

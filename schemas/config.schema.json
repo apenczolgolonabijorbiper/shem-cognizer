@@ -49,13 +49,28 @@
           }
         },
         "chelm_version": {
-          "const": "1.4.0"
+          "const": "1.5.0"
         },
         "harness_version": {
-          "const": "0.14.0"
+          "const": "0.16.0"
         },
         "observation_contract": {
           "enum": ["memory-worker-v3", "remote-worker-v2"]
+        },
+        "checkpoint": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "minLength": 1
+            },
+            "token_env": {
+              "type": "string",
+              "pattern": "^[A-Z_][A-Z0-9_]*$"
+            }
+          },
+          "required": ["url", "token_env"],
+          "additionalProperties": false
         }
       },
       "required": ["transport", "chelm_version", "harness_version"],
@@ -110,6 +125,18 @@
             "properties": {
               "transport": {
                 "const": "http"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["checkpoint"]
+          },
+          "then": {
+            "properties": {
+              "transport": {
+                "const": "cli"
               }
             }
           }

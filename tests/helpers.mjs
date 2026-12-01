@@ -35,8 +35,8 @@ export function configAt(p) {
       transport: "cli",
       root: process.env.SHEM_CHELM_ROOT,
       runtime: path.join(p, "runtime"),
-      chelm_version: "1.4.0",
-      harness_version: "0.14.0",
+      chelm_version: "1.5.0",
+      harness_version: "0.16.0",
     },
     inference: {
       kind: "process",

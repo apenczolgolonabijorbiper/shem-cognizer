@@ -48,6 +48,9 @@
     },
     "error": {
       "type": ["string", "null"]
+    },
+    "persistence": {
+      "enum": ["local-committed", "checkpoint-pending", "durably-saved", null]
     }
   },
   "additionalProperties": true

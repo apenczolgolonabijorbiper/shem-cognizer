@@ -38,8 +38,8 @@ for (const transport of ["cli", "stdio"])
               "--runtime",
               runtime,
             ],
-            chelm_version: "1.4.0",
-            harness_version: "0.14.0",
+            chelm_version: "1.5.0",
+            harness_version: "0.16.0",
             env_names: [
               "PATH",
               "HOME",
@@ -208,8 +208,8 @@ for (const adapter of ["process", "native_tools", "response_loss"])
         transport: "http",
         url: "http://127.0.0.1:" + server.address().port + "/mcp/test",
         token_env: "SHEM_TEST_TOKEN",
-        chelm_version: "1.4.0",
-        harness_version: "0.14.0",
+        chelm_version: "1.5.0",
+        harness_version: "0.16.0",
       };
       if (adapter !== "process") {
         const api = await apiServer(t, { fragmented: true });
@@ -224,7 +224,11 @@ for (const adapter of ["process", "native_tools", "response_loss"])
       const host = new HostBinding(c.host, c.limits);
       t.after(() => host.close());
       await host.connect();
-      assert(host.routingReady);
+      assert.equal(
+        (await host.call("routing", "status")).registration,
+        null,
+        "preflight must not register readiness before a new claim",
+      );
       const scope = scopeOf(c),
         store = new StateStore(c.state_dir, scope);
       const driver = new Driver({
@@ -268,6 +272,13 @@ for (const adapter of ["process", "native_tools", "response_loss"])
           1,
         );
       } else assert.equal((await driver.once("memory")).state, "committed");
+      const routing = await host.call("routing", "status");
+      assert(routing.registration);
+      assert.equal(
+        routing.registration.harness_manifest_sha256,
+        routing.required_harness_manifest_sha256,
+      );
+      assert.equal(routing.eligibility.observation.ready, true);
       cli(owner, ["task", "create"], {
         idempotency_key: "remote-q",
         text: "What does the source declare?",

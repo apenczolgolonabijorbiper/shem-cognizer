@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-12-01",
+  "chelm": {
+    "version": "1.5.0",
+    "commit": "d72d71e0b73af885e11171bb52f9e9445885878b",
+    "archive_sha256": "6b139238685f31c0bd4b495e96a952d961ba1cbf4d7df9a9e3108fa0e2fc381d",
+    "manifest_sha256": "f89870ca3db14e3b4d8ef0827f37c1f02aa0b769e4c44ebafbf89b6b02ee5f28"
+  },
+  "harness": {
+    "version": "0.16.0",
+    "archive_sha256": "842f628306c895513b5c3272c23b3bc718e4d7bc5c842a68f3e0d00922a12c5c",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+  },
+  "published_catalog_approval": {
+    "version": "0.16.0",
+    "release_url": "https://github.com/apenczolgolonabijorbiper/golem14-harness/releases/tag/v0.16.0",
+    "archive": "golem-cognitive-harness-0.16.0.zip",
+    "archive_sha256": "842f628306c895513b5c3272c23b3bc718e4d7bc5c842a68f3e0d00922a12c5c",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4",
+    "features": [
+      "file_worker",
+      "cognitive_tasks",
+      "memory_provider"
+    ],
+    "evidence": "docs/evidence/harness-0.16.0/0.16.0.json"
+  },
+  "archives_checksums_manifests_files_verified": true,
+  "latest_release_urls": [
+    "https://github.com/apenczolgolonabijorbiper/chelm-host/releases/tag/v1.5.0",
+    "https://github.com/apenczolgolonabijorbiper/golem14-harness/releases/tag/v0.16.0"
+  ],
+  "catalog_url": "https://github.com/apenczolgolonabijorbiper/chelm-host/blob/v1.5.0/harness-compatibility.json",
+  "catalog_mismatch_resolved": true,
+  "qualification": "implementation_candidate; broader release matrix remains pending"
+}

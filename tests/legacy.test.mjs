@@ -111,8 +111,8 @@ async function fixture(t) {
     transport: "http",
     url: `http://127.0.0.1:${server.address().port}/mcp/test`,
     token_env: "SHEM_LEGACY_TEST_TOKEN",
-    chelm_version: "1.4.0",
-    harness_version: "0.14.0",
+    chelm_version: "1.5.0",
+    harness_version: "0.16.0",
     observation_contract: "remote-worker-v2",
   };
   const binding = new HostBinding(c.host, c.limits);

@@ -23,6 +23,12 @@ host.call = async (kind, op, input, signal) => {
   if (boundary === "after:" + op) process.exit(87);
   return result;
 };
+const session = host.session.bind(host);
+host.session = async (operation, input, signal) => {
+  const result = await session(operation, input, signal);
+  if (boundary === "after:session-" + operation) process.exit(87);
+  return result;
+};
 const inference = new InferenceAdapter(config.inference, config.limits);
 await inference.ready();
 const driver = new Driver({ config, scope, store, host, inference });

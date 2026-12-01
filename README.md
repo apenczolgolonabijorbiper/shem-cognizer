@@ -19,26 +19,28 @@ node bin/shem.mjs resume --config /absolute/private/shem.json
 ```
 
 Start from [examples/local.json](examples/local.json) and the
-[operator guide](docs/OPERATOR_GUIDE.md). Node >=22.12.0 is required. Remote workers
-need no owner filesystem, Git, Python or installed Harness. Local owner operations
-retain those upstream requirements. Keep configuration, credentials and state private.
+[operator guide](docs/OPERATOR_GUIDE.md). Node >=24.0.0 is required. Remote workers
+need no owner filesystem, Git or installed Harness. Local owner operations
+use the published Node/Git runtime; Python is no longer required. Keep configuration, credentials and state private.
 
-The implemented pair is pinned to published **Chelm 1.4.0 + Harness 0.14.0**.
-Latest checked releases are **Chelm 1.4.1 + Harness 0.16.0**. That host catalog
-approves Harness through 0.15.0; the latest pair remains blocked. Shem has not
-qualified the new host. Unknown
-pairs fail closed; no upstream version check is bypassed. Native remote preflight
-requires a provisioned Chelm routing identity to inspect its exact Harness digest.
+The candidate is pinned to the latest published supported pair checked on
+**2026-12-01: Chelm 1.5.0 + Harness 0.16.0**. Both archives, manifests, complete
+file inventories, protocols and tool schemas are verified. Other pairs fail closed.
+Remote preflight requires a provisioned Chelm routing identity to inspect the
+exact Harness digest. The earlier latest-pair catalog mismatch is resolved.
 
 This is **not a qualified release**. Deterministic tests use synthetic API/process
 fixtures and actual published host receipts; they do not qualify a real model or
-agent. Real-inference acceptance, separate semantic/base comparison, the latest-pair
-gate and the remaining implementation/acceptance matrix still block completion of
+agent. Real-inference acceptance, separate semantic/base comparison and the remaining
+implementation/acceptance matrix still block completion of
 [#1](https://github.com/apenczolgolonabijorbiper/shem-cognizer/issues/1). Config-2 observations now have an explicitly selected HTTP output-slot adapter,
 including integration review and lost-response recovery. Optional explicit MCP
 agent delegation and reviewed external read tools have candidate bindings; see
-[their contracts and limits](docs/MCP_ADAPTERS.md). Direct local config-2 file
-workers and local-session checkpointing remain unimplemented. No consumer runtime
+[their contracts and limits](docs/MCP_ADAPTERS.md). Optional local CLI checkpointing now distinguishes local commits from durable
+saves and recovers the original save after response loss. See the
+[session setup and recovery guide](docs/LOCAL_CHECKPOINTS.md). Native config-2
+file-worker-v1 remains unsupported because its public claim/receipt interface
+cannot provide Shem's required stable-ID recovery guarantees. No consumer runtime
 is upgraded or reset.
 
 - [Implementation and acceptance status](docs/IMPLEMENTATION_STATUS.md)

@@ -1,0 +1,28 @@
+{
+  "synthetic": true,
+  "no_language_model_used": true,
+  "state": "checkpoint_pending",
+  "local_receipt": {
+    "ok": true,
+    "messages": [],
+    "status": "committed",
+    "id": "fixture-e716df8d-5636-49b4-bd29-098a20ba24eb",
+    "provider_version": 1,
+    "run_id": "e716df8d-5636-49b4-bd29-098a20ba24eb",
+    "attempt_id": "98c0df72-e03c-4690-9603-0ca2fdbb2af2",
+    "base_snapshot": "4df1937ed64973029a235724096869b251efbc16",
+    "policy_id": "7f6368d112d1dd79de750db8b9c5e2ff710abda9baeff062b8b2c462aa6dbcf3",
+    "change_digest": "93d6f015e20f8554f4475df9af4a65595eba06749711ed89251ff56b38b7e1b8",
+    "candidate_digest": "848e933e37f777bdf199e60da3609d6fcf7a9e5647b9fa9c152853310a012adc",
+    "published_at": "2026-11-30T23:39:15.843Z",
+    "verification_id": "98c0df72-e03c-4690-9603-0ca2fdbb2af2",
+    "snapshot_id": "6e117a1c537b0a373d21e12a95bcf548cbca9484"
+  },
+  "durable_checkpoint": null,
+  "counts": {
+    "inferenceCalls": 2,
+    "submits": 1
+  },
+  "generation": 2,
+  "restored_old_head": false
+}

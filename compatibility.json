@@ -2,26 +2,26 @@
   "schema_version": 1,
   "status": "implementation_candidate",
   "chelm": {
-    "version": "1.4.0",
-    "commit": "4f978c407ca299d07587a13d39a4b6d38a2f2e96",
-    "archive_sha256": "9ae4970703d2fe886860fedcfa14898977f1c1a28e01f0f9292ed8f886b3b799",
-    "manifest_sha256": "11c62034453774377e73cf13ba6a7201cc001c91dfdc08479eed290f73f992f3"
+    "version": "1.5.0",
+    "commit": "d72d71e0b73af885e11171bb52f9e9445885878b",
+    "archive_sha256": "6b139238685f31c0bd4b495e96a952d961ba1cbf4d7df9a9e3108fa0e2fc381d",
+    "manifest_sha256": "f89870ca3db14e3b4d8ef0827f37c1f02aa0b769e4c44ebafbf89b6b02ee5f28"
   },
   "harness": {
-    "version": "0.14.0",
-    "archive_sha256": "887f6b16b8c7c8c2b4a7b57de553e9bdf7e14f76f99adba493ac6cca45344a08",
-    "manifest_sha256": "b46a743656d9466d88228357aa2a2025d85ecaed22c9057e8b049c4f309665be"
+    "version": "0.16.0",
+    "archive_sha256": "842f628306c895513b5c3272c23b3bc718e4d7bc5c842a68f3e0d00922a12c5c",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
   },
   "protocol_hashes": {
-    "docs/MEMORY_PROVIDERS.md": "1261f16d2eae72fec1bc111f84d1c324385c897677b84617468a510aaa1234b4",
+    "docs/MEMORY_PROVIDERS.md": "cccc360d8677d02755d16931324731d8fc82729fc592ab411266cd13755a4b0f",
     "docs/MEMORY_MODEL.md": "c53b5056f6c6a4964d86e10a831083c6b35cb0d0fa21141b913a6f001f2504c2",
-    "docs/ANALYSIS_WORKFLOW.md": "0036b689910bc5299af694e995d345eb81b9951dfad9d9926fea63796340e250",
+    "docs/ANALYSIS_WORKFLOW.md": "c9d2e7500647ea2b14b4d933c2653b3e7f23f4941bcef870f593c4ea3e8dbf0a",
     "docs/COGNITIVE_TASKS.md": "3d1708337af0cf74290764591efc97e6542df7d2c44336f8f8b81dc3ca1c5918",
     "integration/COGNITIVE_TASK.sudo.md": "a42a8cbfcedbcf451c49493d474bab8274ea98fe40b9d5fb33b1eb9adf9e1245",
     "schemas/cognitive-result.schema.json": "1f6afd74a3764d883aea9b87dfe1d7bf7c9f02e9e74fc852f15e9bdd5e25dc03",
     "schemas/cognitive-learning.schema.json": "44d0f376bcdc6ba88bee09c377b1a87065509365c1c9f25e8593bd7a3c6c5079",
-    "AGENTS.md": "5e6b49a746479d34d3ca297db0d233159b935033c2e6785d9ac8939ecbf52363",
-    "docs/PROCESSING.md": "cd76ad41d9022a6dbb4924af6a969abd70fa96ffa81295aafd52fbdf5724d510"
+    "AGENTS.md": "849e9e76a038860a7c82a3e696f33587f038c70b05547c07efeb17ac5734848a",
+    "docs/PROCESSING.md": "16f1f49fd7622800ca908b0c21fd087d9aaf514b2950689a06de7931fce218d6"
   },
   "tool_schemas": {
     "memory": "0ddcf6a33e3fd37e8dd8e941b42a9859b436fe56da3807533d7342ef5318a31e",
@@ -30,8 +30,9 @@
   },
   "latest_harness": {
     "version": "0.16.0",
-    "status": "blocked",
-    "reason": "Not approved by published Chelm 1.4.1; Shem remains tested against its pinned 1.4.0 / 0.14.0 pair"
+    "status": "candidate",
+    "checked_at": "2026-12-01",
+    "reason": "Approved by published Chelm 1.5.0; exact published bytes pinned; full Shem release qualification remains pending"
   },
   "release_gates": {
     "deterministic": false,
@@ -117,10 +118,10 @@
     "promotion_issue": 16
   },
   "latest_chelm": {
-    "version": "1.4.1",
-    "status": "unqualified",
-    "checked_at": "2026-11-30",
-    "reason": "This continuation retains the existing tested pair; latest host approval catalog ends at Harness 0.15.0"
+    "version": "1.5.0",
+    "status": "candidate",
+    "checked_at": "2026-12-01",
+    "reason": "Approves Harness 0.16.0; candidate deterministic qualification uses this exact published pair"
   },
   "observation_bindings": {
     "default": "memory-worker-v3",
@@ -155,5 +156,16 @@
     "policy": "explicit queue/tool/schema/disclosure allowlist",
     "canonical_evidence": false,
     "actions": false
+  },
+  "local_sessions": {
+    "contract": "durable-session-v1",
+    "checkpoint_contract": "runtime-checkpoint-v1",
+    "transports": [
+      "cli"
+    ],
+    "selection": "explicit host.checkpoint",
+    "intake_acknowledgements": "application-owned; Shem always supplies an empty request_ids list",
+    "projection": "preserve and freeze current authoritative head projection",
+    "qualification": "synthetic_only"
   }
 }

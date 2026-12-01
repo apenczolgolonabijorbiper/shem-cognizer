@@ -238,7 +238,7 @@ test("shell-free delegated process is bounded and cancellation is explicit", asy
 });
 test("unapproved pair refuses connection before claims", async () => {
   const host = new HostBinding(
-    { transport: "http", chelm_version: "1.4.0", harness_version: "0.15.0" },
+    { transport: "http", chelm_version: "1.5.0", harness_version: "0.15.0" },
     limits,
   );
   await assert.rejects(host.connect(), /unsupported_pair/);

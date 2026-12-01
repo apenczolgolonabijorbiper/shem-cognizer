@@ -38,6 +38,39 @@ export function loadConfig(file) {
       "url_credentials_forbidden",
     );
   }
+  const checkpoint = config.host.checkpoint;
+  if (checkpoint) {
+    requireThat(
+      config.limits.request_ms < 298000,
+      "checkpoint_request_window_invalid",
+    );
+    const u = new URL(checkpoint.url);
+    requireThat(
+      ![config.host.url, config.inference.base_url]
+        .filter(Boolean)
+        .some((url) => new URL(url).href === u.href),
+      "checkpoint_endpoint_roles_conflict",
+    );
+    requireThat(
+      u.protocol === "https:" ||
+        (u.protocol === "http:" &&
+          ["localhost", "127.0.0.1", "[::1]"].includes(u.hostname)),
+      "https_required",
+    );
+    requireThat(
+      !u.username && !u.password && !u.search && !u.hash,
+      "url_credentials_forbidden",
+    );
+    requireThat(
+      checkpoint.token_env !== config.inference.key_env &&
+        !(config.inference.env_names ?? []).includes(checkpoint.token_env) &&
+        checkpoint.token_env !== config.inference.endpoint?.token_env &&
+        !(config.inference.endpoint?.env_names ?? []).includes(
+          checkpoint.token_env,
+        ),
+      "checkpoint_credential_disclosure_forbidden",
+    );
+  }
   if (config.inference.kind === "openai") {
     const u = new URL(config.inference.base_url);
     requireThat(
@@ -56,12 +89,16 @@ export function loadConfig(file) {
     ...(config.external_tools ?? []).map((t) => t.endpoint),
   ];
   const reservedEndpoints = new Set(
-    [config.host.url, config.inference.base_url]
+    [config.host.url, config.inference.base_url, checkpoint?.url]
       .filter(Boolean)
       .map((url) => new URL(url).href),
   );
   const credentials = new Set(
-    [config.host.token_env, config.inference.key_env].filter(Boolean),
+    [
+      config.host.token_env,
+      config.inference.key_env,
+      checkpoint?.token_env,
+    ].filter(Boolean),
   );
   const ids = new Set();
   const agentCredential = config.inference.endpoint?.token_env;

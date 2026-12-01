@@ -1,3 +1,10 @@
+Current implementation and acceptance are recorded in
+[IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md). As of 2026-12-01 the candidate
+pins the verified latest supported pair **Chelm 1.5.0 / Harness 0.16.0**, uses
+Node 24+, and optionally binds published local-session checkpointing. The version
+snapshot and implementation-language recommendation below are historical planning
+inputs, not current configuration or an unresolved latest-pair mismatch.
+
 # Shem cognizer implementation plan
 
 Status of this original plan: historical planning snapshot reviewed 2026-11-25.
